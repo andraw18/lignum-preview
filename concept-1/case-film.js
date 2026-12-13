@@ -17,9 +17,9 @@
   button.className = 'case-film-toggle';
   hero.querySelector('.case-hero-copy').append(button);
 
-  // The secondary project cards lead into a different shot of the same film.
+  // Match each cover to the first frame of its shot in the 30 fps film.
   const photo = new URLSearchParams(location.search).get('photo');
-  const start = slug === 'reka' && photo === 'doors' ? 95 / 30
+  const start = slug === 'reka' ? (photo === 'doors' ? 95 : 319) / 30
     : slug === 'new-arbat' && photo === 'library' ? 237 / 30 : 0;
   let visible = false;
   let paused = motion.matches || navigator.connection?.saveData;
