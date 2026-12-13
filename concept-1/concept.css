@@ -300,7 +300,7 @@ main :is(h1, h2), .serif { text-align: left; text-transform: uppercase; }
 .advantages strong {
   display: block;
   margin-top: clamp(17px, 2.8svh, 32px);
-  font-size: clamp(16px, 1.6vw, 23px);
+  font-size: clamp(15px, 1.35vw, 19px);
   font-weight: 400;
   letter-spacing: -.03em;
   line-height: 1.16;
@@ -903,7 +903,7 @@ html:has(.tour-film[open]) { overflow: hidden; }
     gap: clamp(24px, 4svh, 42px) 6vw;
     margin-top: clamp(20px, 4svh, 48px);
   }
-  .advantages strong { margin-top: 12px; font-size: clamp(14px, 4.05vw, 21px); }
+  .advantages strong { margin-top: 12px; font-size: clamp(14px, 3.6vw, 17px); }
   .advantages span { font-size: 11px; gap: 10px; }
   .project-gallery { --project-card-width: min(68vw, calc(var(--gallery-image-max) * 1.36)); --project-gap: clamp(22px, 5.6vw, 58px); }
   .product-index { grid-template-columns: minmax(150px, .8fr) minmax(0, 2.2fr); gap: 25px; }
