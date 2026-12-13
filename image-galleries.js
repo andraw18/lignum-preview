@@ -44,6 +44,41 @@ function imageSwitcher(frame, { duration = 690, keyframes = [
   };
 }
 
+const productGallery = document.querySelector('[data-product-gallery]');
+if (productGallery) {
+  const productSections = [...productGallery.querySelectorAll('details.product')];
+  const preview = productGallery.querySelector('.product-visual');
+  const credit = preview.querySelector('figcaption');
+  const swapPhoto = imageSwitcher(preview.querySelector('.product-frame'));
+  const compactLayout = matchMedia('(max-width: 620px)');
+
+  function placePreview() {
+    const expanded = productGallery.querySelector('.product[open]');
+    const parent = compactLayout.matches ? expanded ?? preview.parentElement : productGallery;
+    if (preview.parentElement !== parent) parent.append(preview);
+  }
+
+  let selected;
+  function showProduct(section) {
+    if (!section?.open || selected === section) return;
+    selected = section;
+    for (const other of productSections) {
+      if (other !== section) other.open = false;
+    }
+    placePreview();
+    const { image, alt, credit: caption } = section.dataset;
+    swapPhoto(image, alt, null, () => { credit.textContent = caption; });
+  }
+  for (const section of productSections) {
+    section.addEventListener('toggle', () => {
+      if (section.open) showProduct(section);
+      else if (selected === section) selected = null;
+    });
+  }
+  compactLayout.addEventListener('change', placePreview);
+  showProduct(productSections.find(section => section.open));
+}
+
 const materialExamples = [
   {
     photo: '/lignum-preview/concept-2/media/materials-reka.webp',
@@ -66,18 +101,20 @@ const materialExamples = [
   },
 ];
 const materialOptions = document.querySelector('.materials-options');
-const materialButtons = [...materialOptions.querySelectorAll('button')];
-const materialProject = document.querySelector('[data-material-project]');
-const materialCaption = document.querySelector('[data-material-caption]');
-const swapMaterial = imageSwitcher(document.querySelector('.materials-image'));
-materialOptions.hidden = false;
-for (const [index, button] of materialButtons.entries()) {
-  button.addEventListener('click', () => {
-    const { photo, alt, crops, project, caption } = materialExamples[index];
-    swapMaterial(photo, alt, crops, () => {
-      for (const option of materialButtons) option.setAttribute('aria-pressed', String(option === button));
-      materialProject.textContent = project;
-      materialCaption.textContent = caption;
+if (materialOptions) {
+  const materialButtons = [...materialOptions.querySelectorAll('button')];
+  const materialProject = document.querySelector('[data-material-project]');
+  const materialCaption = document.querySelector('[data-material-caption]');
+  const swapMaterial = imageSwitcher(document.querySelector('.materials-image'));
+  materialOptions.hidden = false;
+  for (const [index, button] of materialButtons.entries()) {
+    button.addEventListener('click', () => {
+      const { photo, alt, crops, project, caption } = materialExamples[index];
+      swapMaterial(photo, alt, crops, () => {
+        for (const option of materialButtons) option.setAttribute('aria-pressed', String(option === button));
+        materialProject.textContent = project;
+        materialCaption.textContent = caption;
+      });
     });
-  });
+  }
 }

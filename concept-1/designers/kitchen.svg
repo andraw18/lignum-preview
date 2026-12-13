@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 1024" fill="none" stroke="#f8f7f5" stroke-width="2" stroke-linejoin="round">
+  <title>Эскиз кухни в ЖК «Капитал Тауэрс»</title>
+  <defs>
+    <pattern id="ribs" width="10" height="10" patternUnits="userSpaceOnUse">
+      <path d="M1 0v10" opacity=".36" stroke-width="1.3"/>
+    </pattern>
+    <pattern id="vent" width="9" height="24" patternUnits="userSpaceOnUse">
+      <path d="M1 0v24" opacity=".64"/>
+    </pattern>
+    <pattern id="cut" width="14" height="14" patternUnits="userSpaceOnUse">
+      <path d="M0 14 14 0" opacity=".16" stroke-width="1.2"/>
+    </pattern>
+    <g id="socket" stroke-width="1.5">
+      <circle r="13"/><path d="M-5 0h2m6 0h2" stroke-width="3"/>
+    </g>
+  </defs>
+  <rect width="1536" height="1024" fill="#141414" stroke="none"/>
+  <path d="M0 962h1536M84 12h1368v949H84zM85 197h1364M317 14v945m248-945v183M804 14v183M1024 14v183M1248 14v945M85 486h232M85 685h232M1248 677h201M85 925h232M1249 917h201"/>
+  <path d="M94 926h215v22H94zM1256 918h182v21h-182z" fill="url(#vent)"/>
+  <path d="M317 197l29 35h837l65-35m-65 35v418H346V232" fill="url(#cut)"/>
+  <path d="M415 485V225Q415 204 524 204h521q88 0 88 20v261Z" fill="#141414"/>
+  <path d="M415 485V225Q415 204 524 204h521q88 0 88 20v261ZM578 205v280M805 205v280M1014 205v280" fill="url(#ribs)"/>
+  <path d="M346 650l-29 28q0 5 38 5h850q45 0 45-6l-67-27M317 678v8q2 6 54 6h830q49 0 49-7v-8M319 686v237q2 15 76 15h782q72 0 72-16V686"/>
+  <path d="M320 686q21 6 51 6h830q34 0 47-6v236q0 16-71 16H395q-73 0-75-15Z" fill="url(#ribs)"/>
+  <path d="M408 692v246m165-246v246m228-246v246m221-246v246M573 810h228m0 132h221M337 934v21q0 13 47 13h796q54 0 54-13v-23M1249 581q12 0 12 16v163q0 11-12 11"/>
+  <path d="M554 652h222l23 25H548zM1011 656h148l54 20h-174zM1077 655v-94q0-52 17-52t18 52v19h-8v-19q0-43-10-43t-9 43v94Z"/>
+  <path d="M85 519h232M85 535h232M95 527h211v6H95zM388 577h82v26h-82z"/>
+  <use href="#socket" x="403" y="590"/><use href="#socket" x="429" y="590"/><use href="#socket" x="455" y="590"/>
+  <path d="M1064 606h46v10h-46z" fill="#141414"/>
+  <g stroke-width="1.3" opacity=".55">
+    <path d="m85 198 231 144L85 485m0 201 231 119L85 924m1163-724 201 239-201 238m1 1 199 118-199 120M415 485l81-280 82 280m0 0 113-280 114 280m0 0 105-280 104 280m0 0 59-280 59 280M408 693l165 122-165 122m614-244L801 815l221 122" stroke-dasharray="10 9"/>
+    <path d="M12 197h66m-66 289h66m-66 199h66M12 14h66m-66 947h66M43 14v947m-9-938 18-18M34 206l18-18M34 495l18-18M34 694l18-18M34 970l18-18M1455 14h68m-68 947h68m-30-947v947M1484 23l18-18m-18 965 18-18"/>
+    <path d="M84 970v47m233-47v47m931-47v47m204-47v47M84 995h1368m-1377 9 18-18m215 18 18-18m913 18 18-18m186 18 18-18"/>
+  </g>
+</svg>

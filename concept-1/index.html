@@ -1,18 +1,38 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#090909">
-<title>ЛИГНУМ ДИЗАЙН — Концепт 1</title>
-<meta name="description" content="Мебель, остекление и отделка для проектов дизайнеров, архитекторов и комплектаторов.">
-<link rel="preload" href="/lignum-preview/assets/cormorant-garamond-regular.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="/lignum-preview/assets/reka-living-retouched.webp" as="image">
-<script src="/lignum-preview/concept-theme.js"></script>
-<link rel="stylesheet" href="concept.css?v=hero-paint"><link rel="stylesheet" href="menu.css"><link rel="stylesheet" href="/lignum-preview/concept-theme.css"><link rel="stylesheet" href="/lignum-preview/product-more.css?v=placeholder">
-<script src="menu.js?v=home-preview" defer></script><script src="/lignum-preview/image-galleries.js" defer></script><script src="concept.js?v=hero-paint" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#111111">
+  <title>ЛИГНУМ ДИЗАЙН — Концепт 1</title>
+  <link rel="icon" type="image/svg+xml" href="/lignum-preview/assets/lignum-icon.svg">
+  <meta name="description" content="Индивидуальное изготовление предметов интерьера премиум-класса для дизайнеров, архитекторов и комплектаторов.">
+  <link rel="preload" href="/lignum-preview/assets/cormorant-garamond-regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="films/LIGNUM-poster-light.jpg" as="image" media="(orientation: landscape)">
+  <link rel="preload" href="films/LIGNUM-poster-light-mobile.jpg" as="image" media="(orientation: portrait)">
+  <script>
+    try {
+      if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+          sessionStorage.getItem('lignum-concept-2-intro') !== 'seen') {
+        document.documentElement.classList.add('intro-armed');
+        setTimeout(() => document.documentElement.classList.remove('intro-armed'), 1600);
+      }
+    } catch { /* The first image remains visible if session storage is disabled. */ }
+  </script>
+  <script src="/lignum-preview/concept-theme.js"></script>
+  <link rel="stylesheet" href="concept.css?v=responsive6">
+  <link rel="stylesheet" href="menu.css?v=square1">
+  <link rel="stylesheet" href="/lignum-preview/concept-theme.css">
+  <link rel="stylesheet" href="photo.css">
+  <script src="menu.js?v=responsive6" defer></script>
+  <script src="/lignum-preview/image-galleries.js?v=editorial" defer></script>
+  <script src="concept.js?v=responsive6" defer></script>
 </head>
-<body id="top">
-<a class="skip" href="#main">К содержанию</a>
-<header class="header">
-<a href="/lignum-preview/concept-1/" class="logo" aria-label="ЛИГНУМ ДИЗАЙН, главная">
+<body id="top" class="concept-one concept-home">
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="header">
+    <a href="/lignum-preview/concept-1/" class="logo" aria-label="ЛИГНУМ ДИЗАЙН, главная">
   <svg class="logo-drawing" viewBox="0 0 896 288" width="896" height="288" aria-hidden="true" focusable="false">
     <defs>
       <mask id="logo-drawing-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="896" height="288">
@@ -36,162 +56,240 @@
     <image href="/lignum-preview/assets/lignum-logo-original-white.png" width="896" height="288" mask="url(#logo-drawing-mask)"/>
   </svg>
 </a>
-<nav class="header-nav" aria-label="Главное меню"><a href="#about">О нас</a><a href="#products">Продукты</a><a href="#projects">Проекты</a><a href="#showroom">Шоурум</a><a href="#designers">Для дизайнеров</a><a href="#contact">Контакты</a></nav>
-<div class="header-actions">
-  <a class="header-contact" href="#contact">Обсудить проект <span aria-hidden="true">↗</span></a>
-  <button class="concept-theme-toggle" type="button" aria-label="Тёмная тема" aria-pressed="false" hidden><span aria-hidden="true">☾</span><span aria-hidden="true">☀︎</span></button>
-  <button class="site-menu-trigger" type="button" aria-controls="site-menu" aria-expanded="false" aria-haspopup="dialog" hidden>Меню <span class="site-menu-icon" aria-hidden="true"></span></button>
-</div>
-</header>
-<main id="main">
-<section class="hero" aria-labelledby="hero-title">
-<div class="hero-photo">
-  <img class="hero-slide active" src="/lignum-preview/assets/reka-living-retouched.webp" width="1631" height="964" alt="Мебель и деревянные панели в проекте ЖК «Река»" fetchpriority="high">
-  <img class="hero-slide hero-slide-arbat" src="/lignum-preview/assets/new-arbat-library.webp" width="1159" height="752" alt="Дубовая библиотека в частных апартаментах на Новом Арбате" style="--hero-crop: 62% 42%" aria-hidden="true" decoding="async">
-  <img class="hero-slide" src="/lignum-preview/assets/capital-detail-retouched.webp" width="1535" height="1025" alt="Встроенная мебель в гостиной ЖК «Капитал Тауэрс»" aria-hidden="true" decoding="async">
-  <img class="hero-slide" src="/lignum-preview/assets/reka.webp" width="1544" height="958" alt="Деревянные панели и рифлёные стеклянные перегородки в ЖК «Река»" aria-hidden="true" decoding="async">
-</div>
-<div class="hero-caption"><span>Мебель. Остекление. Отделка.</span></div>
-<h1 id="hero-title" class="serif"><span class="line"><span>Воплощение</span></span><span class="line"><span>вашего замысла.</span></span></h1>
-<div class="hero-bottom"><p>Для дизайнеров, архитекторов<br>и комплектаторов.</p><a class="hero-project-link" href="#projects"><span>Смотреть проекты</span><span aria-hidden="true">↓</span></a><button class="film" type="button" aria-label="Приостановить смену фотографий" hidden>Пауза <span aria-hidden="true">Ⅱ</span></button></div>
-</section>
-<section class="manifest panel dark" id="about" aria-labelledby="about-title">
-  <div class="manifest-copy">
-    <h2 class="serif reveal" id="about-title"><span class="line"><span>Ваше видение.</span></span> <span class="line"><span>Наше мастерство.</span></span> <span class="line"><span>Один результат.</span></span></h2>
-    <p>Соединяем мебель, остекление и отделку в одном проекте. Работаем с вашими чертежами, подбираем материалы и прорабатываем детали — от первых образцов до монтажа.</p>
-    <a class="underlink" role="link" aria-disabled="true">Подробнее <span aria-hidden="true">↗</span></a>
-  </div>
-</section>
-<section class="portfolio panel light" id="projects" aria-labelledby="projects-title">
-<div class="section-top"><span>Реализованные проекты</span></div>
-<div class="portfolio-layout">
-<div class="portfolio-heading">
-  <h2 class="serif reveal" id="projects-title"><span class="line"><span>Замысел</span></span><span class="line"><span>в деталях.</span></span></h2>
-  <p>Интерьеры, в которых<br>всё складывается.</p>
-  <a class="underlink" href="#selected-projects">Посмотреть проекты <span aria-hidden="true">↓</span></a>
-</div>
-<div class="works" id="selected-projects">
-<article class="work featured" id="project-reka">
-  <div class="work-visual">
-    <div class="reveal-image work-photo"><img src="/lignum-preview/assets/reka-portrait-retouched.webp" width="956" height="1550" loading="lazy" alt="Гардеробная в дубовом шпоне и стекле, ЖК «Река»"></div>
-    <div class="work-action-track">
-      <span class="work-action" role="link" aria-disabled="true"><span>Смотреть<br> проект</span><span class="work-arrow" aria-hidden="true">↗</span></span>
+    <nav class="header-nav" aria-label="Главное меню">
+      <a href="#about">О нас</a><a href="#products">Изделия</a><a href="#projects">Проекты</a>
+      <a href="#showroom">Шоурум</a><a href="#designers">Сотрудничество</a><a href="#contact">Контакты</a>
+    </nav>
+    <div class="header-actions">
+      <button class="concept-theme-toggle" type="button" aria-label="Тёмная тема" aria-pressed="false" hidden><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.6 14.6A9 9 0 0 1 9.4 3.4a9 9 0 1 0 11.2 11.2Z"/></svg></span><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="4.3"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.4 2.4m11.2 11.2L20 20M4 20l2.4-2.4M17.6 6.4 20 4"/></svg></span></button>
+      <button class="site-menu-trigger" type="button" aria-controls="site-menu" aria-expanded="false" aria-haspopup="dialog" hidden>Меню <span class="site-menu-icon" aria-hidden="true"></span></button>
     </div>
-  </div>
-  <div class="work-caption"><h3>ЖК «Река»</h3><p>Двери, панели и перегородки</p></div>
-</article>
-<article class="work wide" id="project-capital-towers">
-  <div class="work-visual">
-    <div class="reveal-image work-photo"><img src="/lignum-preview/assets/capital-detail-retouched.webp" width="1159" height="773" loading="lazy" alt="Встроенная мебель, ЖК «Капитал Тауэрс»"></div>
-    <div class="work-action-track">
-      <span class="work-action" role="link" aria-disabled="true"><span>Смотреть<br> проект</span><span class="work-arrow" aria-hidden="true">↗</span></span>
-    </div>
-  </div>
-  <div class="work-caption"><h3>ЖК «Капитал Тауэрс»</h3><p>Мебель по индивидуальному проекту</p></div>
-</article>
-<article class="work narrow" id="project-vishnevy-sad">
-  <div class="work-visual">
-    <div class="reveal-image work-photo"><img src="/lignum-preview/assets/partitions-retouched.webp" width="570" height="937" loading="lazy" alt="Стеклянная перегородка, ЖК «Вишнёвый сад»"></div>
-    <div class="work-action-track">
-      <span class="work-action" role="link" aria-disabled="true"><span>Смотреть<br> проект</span><span class="work-arrow" aria-hidden="true">↗</span></span>
-    </div>
-  </div>
-  <div class="work-caption"><h3>ЖК «Вишнёвый сад»</h3><p>Стеклянные перегородки</p></div>
-</article>
-<article class="work wide" id="project-new-arbat">
-  <div class="work-visual">
-    <div class="reveal-image work-photo" style="--work-photo-ratio: 1168 / 667"><img src="/lignum-preview/assets/new-arbat-living.webp" width="1168" height="667" loading="lazy" decoding="async" alt="Гостиная со встроенными книжными шкафами и деревянной тумбой в апартаментах на Новом Арбате"></div>
-    <div class="work-action-track">
-      <span class="work-action" role="link" aria-disabled="true"><span>Смотреть<br> проект</span><span class="work-arrow" aria-hidden="true">↗</span></span>
-    </div>
-  </div>
-  <div class="work-caption"><h3>Новый Арбат</h3><p>Мебель, двери и порталы · Москва</p></div>
-</article>
-</div>
-</div>
-</section>
-<section class="products panel dark" id="products" aria-labelledby="products-title">
-  <div class="section-top"><span>Наши продукты</span></div>
-  <div class="product-tabs" role="tablist" aria-label="Продуктовые направления" hidden>
-    <button type="button" role="tab" id="product-tab-0" aria-selected="true" aria-controls="product-panel" tabindex="0">Мебель</button>
-    <button type="button" role="tab" id="product-tab-1" aria-selected="false" aria-controls="product-panel" tabindex="-1">Остекление</button>
-    <button type="button" role="tab" id="product-tab-2" aria-selected="false" aria-controls="product-panel" tabindex="-1">Двери и панели</button>
-    <button type="button" role="tab" id="product-tab-3" aria-selected="false" aria-controls="product-panel" tabindex="-1">Мягкая мебель</button>
-    <button type="button" role="tab" id="product-tab-4" aria-selected="false" aria-controls="product-panel" tabindex="-1">Паркетная доска</button>
-    <button type="button" role="tab" id="product-tab-5" aria-selected="false" aria-controls="product-panel" tabindex="-1">Перегородки и ограждения</button>
-  </div>
-  <div id="product-panel" role="tabpanel" aria-labelledby="product-tab-0" tabindex="0">
-    <div class="product-stage">
-      <p class="product-description" id="product-description">Кухни, гардеробные и встроенные системы хранения по индивидуальным чертежам.</p>
-      <div class="product-photo"><img src="/lignum-preview/assets/product-furniture.webp" width="960" height="1200" alt="Ореховый шпон и стекло в ЖК «Капитал Тауэрс»" fetchpriority="low" decoding="async"></div>
-      <div class="product-heading">
-        <h2 id="products-title" class="serif reveal"><span class="line"><span id="product-title">Мебель</span></span><span class="line"><span>под ваш проект.</span></span></h2>
-        <a class="product-more" role="link" aria-disabled="true">Подробнее <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-photo">
+        <div class="hero-slide active" data-caption="Шоурум LIGNUM" data-film="LIGNUM-hero-light">
+          <picture>
+            <source media="(orientation: portrait)" srcset="films/LIGNUM-poster-light-mobile.jpg">
+            <img src="films/LIGNUM-poster-light.jpg" width="1920" height="1080" alt="Кухонный остров и раздвижные фасады в шоуруме LIGNUM" fetchpriority="high">
+          </picture>
+        </div>
+        <div class="hero-slide" data-caption="ЖК «Река»" data-film="reka" aria-hidden="true">
+          <img src="/lignum-preview/assets/case-reka-entrance.webp" width="2560" height="1707" alt="Прихожая с дубовыми панелями и зеркалом в ЖК «Река»" fetchpriority="low" style="--hero-crop:55% 52%">
+        </div>
+        <div class="hero-slide" data-caption="Новый Арбат" data-film="new-arbat" aria-hidden="true">
+          <img src="/lignum-preview/assets/case-arbat-living.webp" width="2600" height="1464" alt="Гостиная со встроенными книжными шкафами на Новом Арбате" fetchpriority="low" style="--hero-crop:60% 51%">
+        </div>
       </div>
-    </div>
-    <p class="product-credit" id="product-credit">По фото проекта ЖК «Капитал Тауэрс»</p>
-  </div>
-</section>
-<section class="materials-section panel light" id="materials" aria-labelledby="materials-title">
-  <h2 id="materials-title" class="serif reveal"><span class="line"><span>Сочетания</span></span> <span class="line"><span>материалов</span></span></h2>
-  <div class="materials-layout">
-    <div class="materials-options" role="group" aria-label="Сочетания материалов в проектах" hidden>
-      <button class="material-option" type="button" aria-pressed="true" aria-controls="materials-example">Дуб и рифлёное стекло</button>
-      <button class="material-option" type="button" aria-pressed="false" aria-controls="materials-example">Орех, эмаль и камень</button>
-      <button class="material-option" type="button" aria-pressed="false" aria-controls="materials-example">Тёмный профиль и стекло</button>
-    </div>
-    <figure class="materials-figure" id="materials-example">
-      <div class="materials-image reveal-image">
-        <img src="/lignum-preview/concept-2/media/materials-reka.webp" width="1672" height="941" alt="Крупный план стыка дубовой панели, тёмного профиля и рифлёного стекла" loading="lazy" decoding="async">
+      <div class="hero-copy">
+        <h1 class="hero-title serif" id="hero-title"><span>Интерьер</span> <span>в деталях</span></h1>
+        <div class="hero-bottom">
+          <span class="hero-caption" data-hero-caption>Шоурум LIGNUM</span>
+          <a class="underlink" href="#projects">Смотреть проекты</a>
+          <div class="hero-controls" role="group" aria-label="Управление видео" hidden>
+            <button type="button" data-hero-step="-1" aria-label="Предыдущий ролик">←</button>
+            <button class="film" type="button">Пауза</button>
+            <button type="button" data-hero-step="1" aria-label="Следующий ролик">→</button>
+          </div>
+        </div>
       </div>
-      <figcaption aria-live="polite">
-        <span data-material-project>ЖК «Река»</span>
-        <p data-material-caption>Рядом с гладкими дубовыми панелями рифлёное стекло рассеивает свет и скрывает детали за перегородкой.</p>
-      </figcaption>
-    </figure>
-    <a class="underlink materials-visit" href="#showroom">Посмотреть образцы в шоуруме</a>
-  </div>
-</section>
-<section class="showroom panel light" id="showroom" aria-labelledby="showroom-title">
-<div class="section-top"><span>Шоурум · Москва</span></div>
-<h2 class="serif reveal" id="showroom-title"><span class="line"><span>Увидеть.</span></span><span class="line"><span>Прикоснуться.</span></span></h2>
-<div class="showroom-tour" aria-label="Прогулка по визуализации шоурума">
-  <div class="tour-viewport">
-    <div class="tour-frames">
-      <img class="tour-frame" src="/lignum-preview/assets/showroom-entry-ai.png" loading="lazy" decoding="async" alt="Визуализация входа в шоурум с деревянными панелями, стойкой из травертина и стеклянными перегородками">
-      <img class="tour-frame" src="/lignum-preview/assets/showroom-materials-ai.png" loading="lazy" decoding="async" alt="Визуализация библиотеки материалов с каменным островом и образцами натурального дерева">
-      <img class="tour-frame" src="/lignum-preview/assets/showroom-meeting-ai.png" loading="lazy" decoding="async" alt="Визуализация зоны встреч с дубовым столом и светлыми креслами у панорамных окон">
-    </div>
-    <div class="tour-top"><span>Пространство для вашего проекта</span><span>ЛИГНУМ ДИЗАЙН</span></div>
-    <div class="tour-bottom">
-      <div class="tour-title"><span class="serif" id="tour-title">Знакомство.</span><p id="tour-description">Дерево, камень и стекло. Первое впечатление от пространства.</p></div>
-      <div class="tour-navigation" aria-label="Зоны шоурума">
-        <button type="button" data-tour-step="0" aria-current="step">Вход</button>
-        <button type="button" data-tour-step="1">Материалы</button>
-        <button type="button" data-tour-step="2">Встречи</button>
+    </section>
+
+    <section class="panel about" id="about" aria-labelledby="about-title">
+      <div class="about-grid">
+        <h2 class="about-heading serif" id="about-title">
+          <span><span>Предметы</span></span>
+          <span><span>интерьера</span></span>
+          <span><span>премиум-класса</span></span>
+        </h2>
+        <p class="about-intro" data-reveal-info>По чертежам дизайнеров и архитекторов создаём мебель, двери, перегородки и остекление.<a class="underlink" href="about/">О мастерской</a></p>
+        <div class="advantage-slider" role="group" aria-label="Преимущества" data-reveal-info>
+          <ul class="advantages" id="about-advantages" aria-live="off">
+            <li><h3>Под ваш проект</h3><p>Размеры, материалы и узлы подбираем под интерьер.</p></li>
+            <li><h3>Своё производство</h3><p>Изготавливаем изделия в Беларуси.</p></li>
+            <li><h3>От эскиза до монтажа</h3><p>Сопровождаем проект от первых чертежей до установки.</p></li>
+            <li><h3>Единая команда</h3><p>Технологи и монтажники вместе прорабатывают детали.</p></li>
+          </ul>
+          <div class="advantage-controls" hidden>
+            <span class="advantage-count" data-advantage-count aria-hidden="true">01 / 04</span>
+            <button type="button" class="advantage-pause" data-advantage-pause aria-label="Приостановить смену преимуществ">Пауза</button>
+            <button type="button" class="advantage-arrow" data-advantage-step="-1" aria-controls="about-advantages" aria-label="Предыдущее преимущество">←</button>
+            <button type="button" class="advantage-arrow" data-advantage-step="1" aria-controls="about-advantages" aria-label="Следующее преимущество">→</button>
+          </div>
+        </div>
       </div>
-      <p class="tour-credit">Концепция пространства · AI-визуализация</p>
-      <span class="tour-hint">Прокрутите, чтобы пройти дальше ↓</span>
-    </div>
-    <div class="tour-progress" aria-hidden="true"><span></span></div>
-  </div>
-</div>
-<div class="showroom-visit"><p>Фактура дерева. Оттенок стекла. Точность примыкания. В шоуруме можно сравнить материалы вживую и вместе подобрать решения для проекта.</p><div><address>Нижняя Сыромятническая,<br>11, корп. 1, офис 305</address><a class="underlink" href="mailto:info@lignumdesign.ru?subject=Встреча%20в%20шоуруме">Договориться о встрече <span>↗</span></a></div></div>
-</section>
-<section class="collaboration panel dark" id="designers" aria-labelledby="designers-title">
-  <div class="section-top"><span>Для дизайнеров и архитекторов</span></div>
-  <div class="design-story">
-    <div class="design-stage">
-      <div class="design-copy">
-        <h2 class="serif" id="designers-title">От первого штриха.<br>До&nbsp;последнего стыка.</h2>
-        <p>Пришлите чертежи, спецификацию или референсы. Поможем сохранить ваш замысел в реализации — от подбора материалов до монтажа.</p>
-        <a class="underlink" href="#contact">Обсудить проект <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <section class="panel catalog" id="products" aria-labelledby="products-title">
+      <div class="catalog-heading">
+        <h2 class="section-title serif" id="products-title">Наши изделия</h2>
+        <a href="products/" class="gallery-index">Все изделия <span aria-hidden="true"></span></a>
       </div>
-      <figure class="design-figure">
+      <div class="product-index">
+        <div class="product-tabs" role="tablist" aria-label="Направления изделий" aria-orientation="vertical" hidden>
+          <button type="button" role="tab" id="product-tab-furniture" aria-controls="product-panel" aria-selected="true">Мебель</button>
+          <button type="button" role="tab" id="product-tab-glazing" aria-controls="product-panel" aria-selected="false" tabindex="-1">Остекление</button>
+          <button type="button" role="tab" id="product-tab-doors" aria-controls="product-panel" aria-selected="false" tabindex="-1">Двери и стеновые панели</button>
+          <button type="button" role="tab" id="product-tab-upholstery" aria-controls="product-panel" aria-selected="false" tabindex="-1">Мягкая мебель</button>
+          <button type="button" role="tab" id="product-tab-parquet" aria-controls="product-panel" aria-selected="false" tabindex="-1">Паркетная доска</button>
+          <button type="button" role="tab" id="product-tab-partitions" aria-controls="product-panel" aria-selected="false" tabindex="-1">Перегородки и ограждения</button>
+        </div>
+        <div class="product-preview" id="product-panel" role="tabpanel" aria-labelledby="product-tab-furniture">
+          <figure class="product-feature">
+            <a class="product-image" href="products/furniture/" aria-labelledby="product-name">
+              <img src="/lignum-preview/assets/case-capital-vitrine-v2.webp" width="1024" height="1536" style="--crop: 50% 68%" alt="Шкаф из орехового шпона со стеклянными фасадами" fetchpriority="low" decoding="async">
+            </a>
+            <figcaption data-product-credit>ЖК «Капитал Тауэрс»</figcaption>
+          </figure>
+          <div class="product-summary" data-reveal-info>
+            <h3 class="serif" id="product-name" data-product-title>Мебель</h3>
+            <p data-product-description>Кухни, гардеробные и встроенные системы хранения по индивидуальным чертежам.</p>
+            <a class="underlink" data-product-more href="products/furniture/">Подробнее</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel projects" id="projects" aria-labelledby="projects-title">
+      <div class="project-gallery">
+        <div class="project-stage">
+          <div class="gallery-heading">
+            <h2 class="section-title serif" id="projects-title">Наши проекты</h2>
+            <a href="projects/" class="gallery-index">Все проекты <span aria-hidden="true"></span></a>
+          </div>
+          <div class="project-window" tabindex="0" role="region" aria-label="Галерея проектов">
+            <div class="project-track">
+              <article class="project-card" id="project-reka">
+                <a class="gallery-case-link" href="projects/reka/" aria-label="Смотреть проект ЖК «Река»" data-opening-cover="/lignum-preview/assets/case-reka-entrance.webp" data-opening-position="55% 52%">
+                  <figure class="project-figure">
+                    <div class="project-photo" style="--crop:53% 52%">
+                      <img src="/lignum-preview/assets/case-reka-living.webp" alt="Гостиная со встроенным деревянным стеллажом" fetchpriority="low">
+                    </div>
+                    <figcaption><h3>ЖК «Река»</h3><p>Двери, стеновые панели и перегородки</p></figcaption>
+                  </figure>
+                </a>
+              </article>
+              <article class="project-card" id="project-capital-towers">
+                <a class="gallery-case-link" href="projects/capital-towers/" aria-label="Смотреть проект ЖК «Капитал Тауэрс»">
+                  <figure class="project-figure">
+                    <div class="project-photo" style="--crop:53% 48%">
+                      <img src="/lignum-preview/assets/case-capital-cover-v2.webp" alt="Кухня с фасадами из орехового шпона и светлой эмали" fetchpriority="low">
+                    </div>
+                    <figcaption><h3>ЖК «Капитал Тауэрс»</h3><p>Кухня и встроенная мебель</p></figcaption>
+                  </figure>
+                </a>
+              </article>
+              
+              <article class="project-card" id="project-new-arbat">
+                <a class="gallery-case-link" href="projects/new-arbat/" aria-label="Смотреть проект Новый Арбат">
+                  <figure class="project-figure">
+                    <div class="project-photo" style="--crop:60% 51%">
+                      <img src="/lignum-preview/assets/case-arbat-living.webp" alt="Гостиная со встроенными книжными шкафами" loading="lazy" decoding="async">
+                    </div>
+                    <figcaption><h3>Новый Арбат</h3><p>Мебель, двери и порталы</p></figcaption>
+                  </figure>
+                </a>
+              </article>
+              <article class="project-card" id="project-bakovka">
+                <a class="gallery-case-link" href="projects/bakovka/" aria-label="Смотреть проект Баковка">
+                  <figure class="project-figure">
+                    <div class="project-photo" style="--crop:70% 34%">
+                      <img src="/lignum-preview/assets/case-bakovka-cover.webp" alt="Панорамное остекление зимнего сада на фоне заснеженного дома" loading="lazy" decoding="async">
+                    </div>
+                    <figcaption><h3>Баковка</h3><p>Зимний сад и фасадное остекление</p></figcaption>
+                  </figure>
+                </a>
+              </article>
+              <article class="project-card" id="project-reka-doors">
+                <a class="gallery-case-link" href="projects/reka/?photo=doors" aria-label="Смотреть проект ЖК «Река»">
+                  <figure class="project-figure">
+                    <div class="project-photo" style="--crop:45% 52%">
+                      <img src="/lignum-preview/assets/case-reka-glass.webp" alt="Скрытая дверь и перегородка с рифлёным стеклом" loading="lazy" decoding="async">
+                    </div>
+                    <figcaption><h3>ЖК «Река»</h3><p>Дверь скрытого монтажа и панели</p></figcaption>
+                  </figure>
+                </a>
+              </article>
+              <article class="project-card" id="project-arbat-library">
+                <a class="gallery-case-link" href="projects/new-arbat/?photo=library" aria-label="Смотреть проект Новый Арбат">
+                  <figure class="project-figure">
+                    <div class="project-photo" style="--crop:58% 47%">
+                      <img src="/lignum-preview/assets/case-arbat-library.webp" alt="Дубовая библиотека со стеклянными фасадами" loading="lazy" decoding="async">
+                    </div>
+                    <figcaption><h3>Новый Арбат</h3><p>Дубовая библиотека на заказ</p></figcaption>
+                  </figure>
+                </a>
+              </article>
+            </div>
+          </div>
+          <div class="project-controls" hidden>
+            <div class="project-count"><span data-project-count>01</span> / <span data-project-total>06</span></div>
+            <div class="project-progress" aria-hidden="true"></div>
+            <button type="button" class="underlink" data-project-step="-1" aria-label="Предыдущий проект">Назад</button>
+            <button type="button" class="underlink" data-project-step="1" aria-label="Следующий проект">Далее</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel showroom" id="showroom" aria-labelledby="showroom-title">
+      <div class="showroom-heading">
+        <h2 class="section-title serif" id="showroom-title">Шоурум</h2>
+        <p><a class="underlink" href="showroom/">О шоуруме</a></p>
+      </div>
+      <div class="showroom-tour" aria-label="Прогулка по выставочному пространству">
+        <div class="tour-viewport">
+          <div class="tour-frames" id="tour-frames">
+            <img class="tour-frame" src="/lignum-preview/assets/showroom-photo-4.webp" width="1448" height="1086" style="--crop: 52% 54%" alt="Кухня с каменным островом и деревянными фасадами" loading="lazy" decoding="async">
+            <img class="tour-frame" src="/lignum-preview/assets/showroom-photo-2.webp" width="1448" height="1086" style="--crop: 42% 52%" alt="Стенд с образцами и фасадами в выставочном пространстве" loading="lazy" decoding="async" aria-hidden="true">
+            <img class="tour-frame" src="/lignum-preview/assets/showroom-photo-1.webp" width="1448" height="1086" style="--crop: 48% 49%" alt="Вид сверху на кухонный остров и стол" loading="lazy" decoding="async" aria-hidden="true">
+            <div class="tour-entry" aria-hidden="true">
+              <img class="tour-frame" src="/lignum-preview/assets/showroom-photo-3.webp" width="1448" height="1086" alt="Вывеска ЛИГНУМ ДИЗАЙН у входа" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <button class="tour-play" type="button" aria-controls="showroom-film" aria-haspopup="dialog" hidden>
+            <svg viewBox="0 0 22 22" width="22" height="22" fill="none" aria-hidden="true">
+              <path d="M4.5 2.5 19 11 4.5 19.5Z" stroke="currentColor" stroke-width="1.3"/>
+            </svg>
+            Смотреть видео <span>00:23</span>
+          </button>
+          <div class="tour-bottom">
+            <div class="tour-title"><h3 class="serif" id="tour-title">Экспозиция</h3><p id="tour-description">Кухня с каменным островом и деревянными фасадами.</p></div>
+            <div class="tour-navigation" aria-label="Зоны шоурума" hidden>
+              <button type="button" data-tour-step="0" aria-controls="tour-frames" aria-current="step">Экспозиция</button>
+              <button type="button" data-tour-step="1" aria-controls="tour-frames">Материалы</button>
+              <button type="button" data-tour-step="2" aria-controls="tour-frames">Общий вид</button>
+              <button type="button" data-tour-step="3" aria-controls="tour-frames">Вход</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <dialog class="tour-film" id="showroom-film" aria-label="Видео из шоурума LIGNUM">
+        <button class="tour-close" type="button" aria-label="Закрыть видео" autofocus>
+          <svg width="26" height="26" viewBox="0 0 26 26" stroke="currentColor" aria-hidden="true"><path d="M4 4l18 18M22 4 4 22"/></svg>
+        </button>
+        <video playsinline muted controls preload="none" data-src="films/LIGNUM-showroom-v2.mp4" data-portrait="films/LIGNUM-showroom-mobile-v2.mp4" aria-label="Шоурум LIGNUM. Фактура шпона, экспозиция, образцы тканей и кухня с каменным островом"></video>
+      </dialog>
+      <div class="showroom-visit">
+        <p data-reveal-info>В шоуруме можно сравнить оттенки дерева и стекла, познакомиться с образцами и рассмотреть детали изделий. Здесь мы встречаемся с авторами проектов и обсуждаем решения перед запуском в производство.</p>
+        <div><address>Москва, Нижняя Сыромятническая,<br>11, корп. 1, офис 305</address><a class="underlink" href="mailto:info@lignumdesign.ru?subject=Встреча%20в%20шоуруме">Договориться о встрече</a></div>
+      </div>
+    </section>
+
+    <section class="panel collaboration" id="designers" aria-labelledby="designers-title">
+      <h2 class="section-title serif" id="designers-title">Сотрудничество</h2>
+      <div class="design-story">
+        <div class="design-stage">
+          <div class="design-copy" data-reveal-info>
+            <h3 class="serif">От эскиза до монтажа</h3>
+            <p>Работаем с дизайнерами, архитекторами и комплектаторами. Пришлите чертежи, спецификацию или референсы. Поможем подобрать материалы и проработать детали до запуска в производство.</p>
+          </div>
+          <figure class="design-figure">
         <div class="design-canvas">
           <img class="design-drawing" src="/lignum-preview/assets/reka-outline-ai.webp" width="1631" height="964" loading="lazy" alt="Схема гостиной с секционным стеллажом, остеклённой дверью и потолочным светом">
           <svg class="design-drawing-detail" viewBox="0 0 1631 964" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-            <g fill="none" stroke="#e8e0d2" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <g fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
               <path d="M643 59v67m0 11v95m0 14v91m0 13v91m0 10v93m0 7v96m0 8v88m0 10v28
                        M651 62v67m0 11v94m0 13v91m0 13v91m0 10v92m0 7v96m0 7v88m0 10v28"/>
               <path d="M702 85v63m56-38v59
@@ -211,16 +309,240 @@
           </svg>
           <img class="design-photo" src="/lignum-preview/assets/reka-living-retouched.webp" width="1631" height="964" loading="lazy" alt="Реализованный интерьер ЖК «Река» с деревянным стеллажом и стеклянными конструкциями">
           <span class="design-scan" aria-hidden="true"></span>
+          <input type="range" min="0" max="100" value="0" class="design-compare" aria-label="Сравнить эскиз и фотографию" hidden>
         </div>
-        <figcaption><span>Эскиз по фотографии · ЖК «Река»</span><span class="design-hint">Листайте, чтобы увидеть результат ↓</span></figcaption>
-        <div class="design-labels" aria-hidden="true"><span>Замысел</span><span>Воплощение</span></div>
+        <figcaption><span>Эскиз по фотографии · ЖК «Река»</span><span class="design-hint">Перемещайте границу или прокручивайте страницу</span></figcaption>
+        <div class="design-labels" aria-hidden="true"><span>Реализация</span><span>Замысел</span></div>
       </figure>
+        </div>
+      </div>
+      <section class="process" id="process" aria-labelledby="process-title">
+        <div class="process-stage">
+          <div class="process-head">
+            <h3 id="process-title">Этапы работы</h3>
+            <a class="underlink" href="designers/">Условия сотрудничества</a>
+          </div>
+          <div class="process-body">
+            <div class="process-copy">
+              <div class="process-count" aria-hidden="true"><span>01</span> / 08</div>
+              <div class="process-panels">
+                <article class="step-panel" id="step-panel-01">
+                  <h4 class="serif">Знакомство с проектом</h4>
+                  <p>Изучаем план, спецификацию или эскизы и уточняем задачу.</p>
+                </article>
+                <article class="step-panel" id="step-panel-02">
+                  <h4 class="serif">Подбор материалов</h4>
+                  <p>Сверяем образцы дерева, стекла, тканей и фурнитуры с палитрой интерьера.</p>
+                </article>
+                <article class="step-panel" id="step-panel-03">
+                  <h4 class="serif">Расчёт</h4>
+                  <p>Готовим предложение с составом изделий, стоимостью и сроками.</p>
+                </article>
+                <article class="step-panel" id="step-panel-04">
+                  <h4 class="serif">Согласование</h4>
+                  <p>Утверждаем объём работ, материалы и порядок взаимодействия.</p>
+                </article>
+                <article class="step-panel" id="step-panel-05">
+                  <h4 class="serif">Замеры</h4>
+                  <p>Проверяем размеры на объекте, уточняем проёмы и примыкания.</p>
+                </article>
+                <article class="step-panel" id="step-panel-06">
+                  <h4 class="serif">Рабочие чертежи</h4>
+                  <p>Перед запуском согласуем конструкцию, узлы и размеры с автором проекта.</p>
+                </article>
+                <article class="step-panel" id="step-panel-07">
+                  <h4 class="serif">Изготовление</h4>
+                  <p>Производим изделия по согласованным чертежам и проверяем их перед отправкой.</p>
+                </article>
+                <article class="step-panel" id="step-panel-08">
+                  <h4 class="serif">Доставка и монтаж</h4>
+                  <p>Привозим изделия, устанавливаем их на объекте и сдаём результат.</p>
+                </article>
+              </div>
+            </div>
+            <svg class="process-drawing" viewBox="0 0 640 540" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round" aria-hidden="true">
+              <defs>
+                <pattern id="process-grain" width="8" height="48" patternUnits="userSpaceOnUse">
+                  <path d="M1 0v48M4 0v48M5.5 0v48" stroke="currentColor" stroke-width=".7"/>
+                </pattern>
+                <pattern id="process-oak" width="62" height="140" patternUnits="userSpaceOnUse">
+                  <path d="M4 0C4 40 14 92 4 140M14 0Q24 62 14 140M22 0C22 67 54 74 22 140M33 0C33 50 60 93 33 140M44 0Q59 82 44 140M55 0Q62 65 55 140M23 132Q40 108 25 62Q29 88 23 132Z" stroke="currentColor" stroke-width=".8"/>
+                </pattern>
+                <g id="process-sample" fill="var(--canvas)">
+                  <path d="M0 0h110l50-53v8L110 8H0Z"/>
+                  <path d="M0 0l50-53h110L110 0zM110 0v8"/>
+                </g>
+                <g id="process-dowel" fill="var(--canvas)">
+                  <path d="M0-10l63 20a7 10 0 0 1 0 20L0 10A7 10 0 0 1 0-10Z"/>
+                  <ellipse cx="63" cy="20" rx="7" ry="10"/>
+                  <path d="M-5-5l62 20M-7 0l63 20M-5 5l62 20" stroke-width=".85"/>
+                </g>
+                <g id="process-door">
+                  <rect width="89" height="300" fill="var(--canvas)"/>
+                  <rect width="89" height="300" fill="url(#process-grain)" fill-opacity="var(--grain, 0)"/>
+                </g>
+                <g id="process-shelf">
+                  <path d="M0 0l44-35h185L229 0v4H0Z" fill="var(--canvas)"/>
+                  <path d="M0 0h229"/>
+                </g>
+              </defs>
+              <g class="draft-projection">
+                <g class="draft-room" opacity=".45">
+                  <path d="M-76-52h593M-76 258h593V-81M517 258l-66 52M517 246l-66 52M-76 246h593M-10 310h518"/>
+                  <path d="M6 310h398l65-51h34l-65 61H-7Z" fill="currentColor" stroke="none" opacity=".18"/>
+                </g>
+                <g class="draft-guides" opacity=".38" stroke-width=".8" stroke-dasharray="6 5">
+                  <path d="M-58 0h548M-58 302h548M0-54v418M410-64v428M90-65v416M320-65v416M-52 41L87-69M358 41L497-69M-52 343l139-110M358 343l139-110"/>
+                </g>
+                <g class="draft-dimensions" stroke-width="1">
+                  <path d="M-15 0h-47M-15 310h-47M-48-9v328M-54 6l12-12M-54 316l12-12M0 326v44M90 326v44M320 326v44M410 326v44M-10 356h430M-6 362l12-12M84 362l12-12M314 362l12-12M404 362l12-12"/>
+                  <path d="M484 0h28M489-52h89M493 6l81-64M500-6v12M566-58v12"/>
+                  <g stroke="none" fill="currentColor" font-family="Inter, sans-serif" font-size="20" text-anchor="middle">
+                    <text transform="translate(-60 155) rotate(-90)">H</text>
+                    <text x="205" y="346">L</text>
+                    <text transform="translate(524 -36) rotate(-38)">D</text>
+                  </g>
+                </g>
+                <path class="draft-depth" d="M6 300v10h398l65-51v-6H6z" fill="var(--canvas)"/>
+                <path class="draft-elevation" d="M6 300v10h398v-10Z"/>
+                <path d="M404 310v-10M6 305h398" opacity=".5" class="draft-depth"/>
+                <path d="M0 0h410v302H0Z" fill="var(--canvas)"/>
+                <g class="draft-depth">
+                  <path d="M410 0l66-52v302l-66 52z" fill="var(--canvas)"/>
+                  <path d="M410 0l66-52v302l-66 52z" fill="currentColor" opacity=".09"/>
+                  <path d="M414-3v301M472-49v301"/>
+                </g>
+                <g class="draft-top">
+                  <g class="draft-depth">
+                    <path d="M0 1l66-52h410L410 1Z" fill="var(--canvas)"/>
+                    <path d="M0 1l66-52h410L410 1Z" fill="currentColor" opacity=".035"/>
+                  </g>
+                  <path d="M0 1h410v4H0Z" fill="var(--canvas)"/>
+                </g>
+                <path d="M90 4v296M320 4v296M0 104h90M0 205h90M320 104h90M320 205h90M90 4h230v296H90Z"/>
+                <path d="M90 4h230v296H90Z" fill="currentColor" opacity=".055"/>
+                <g class="draft-depth">
+                  <path d="M90 4h65v246H90Z" fill="currentColor" opacity=".09"/>
+                  <path d="M96 4v296M155 4v246M314 4v296M205 4v242"/>
+                </g>
+                <g transform="translate(90 0)">
+                  <g class="draft-shelves draft-depth">
+                    <use href="#process-shelf" y="58"/>
+                    <use href="#process-shelf" y="116"/>
+                    <use href="#process-shelf" y="174"/>
+                    <use href="#process-shelf" y="232"/>
+                  </g>
+                  <path class="draft-elevation" d="M0 58h230v4H0zM0 116h230v4H0zM0 174h230v4H0zM0 232h230v4H0z" fill="var(--canvas)"/>
+                  <path d="M113 4v228h4V4Z" fill="var(--canvas)"/>
+                  <g class="draft-base" fill="var(--canvas)">
+                    <path d="M1 236h227v64H1zM115 236v64"/>
+                    <path d="M1 240h227"/>
+                  </g>
+                  <g class="draft-objects" fill="var(--canvas)">
+                    <path d="M23 58V20h6v38h9V16h-9v42M38 58V24h8v34M46 22l7-2 12 35-7 3z"/>
+                    <path d="M140 112h57v-6h-57zM144 106h59v-7h-59zM148 99h48v-5h-48z"/>
+                    <path d="M51 112C29 98 56 91 56 83v-9h10v9c0 8 27 15 5 29Z" fill="currentColor"/>
+                    <path d="M135 170v-38h8v38zM143 170v-32h6v32zM152 170v-31h9v31zM161 170v-41h6v41zM167 136l6-2 11 34-7 2Z"/>
+                    <path d="M24 170h60v-7H24zM30 163h57v-5H30zM31 158h42v-6H31z"/>
+                    <path d="M148 209q30 38 60 0Z" fill="currentColor"/>
+                  </g>
+                </g>
+                <g class="draft-left">
+                  <g transform="translate(0 3)">
+                    <use href="#process-door"/>
+                    <path d="M78 142h2v48h-2z" fill="currentColor"/>
+                  </g>
+                </g>
+                <g class="draft-right">
+                  <g transform="translate(410 3) scale(-1 1)">
+                    <use href="#process-door"/>
+                    <path d="M78 142h2v48h-2z" fill="currentColor"/>
+                  </g>
+                </g>
+                <path class="draft-swing" d="M89 4L0 152l89 150M321 4l89 148-89 150" stroke-dasharray="7 5"/>
+                <path class="draft-axes" d="M0 0l-76 60M0 300l-76 60M89 0L13 60M89 300l-76 60M410 0l54 18M410 300l54 18M320 0l54 18M320 300l54 18M0 1v-27M410 1v-27" stroke-dasharray="4 5"/>
+              </g>
+              <g class="draft-samples">
+                <g transform="translate(64 446) skewY(14)">
+                  <use href="#process-sample"/>
+                  <path d="M0 0l50-53h110L110 0Z" fill="url(#process-oak)"/>
+                </g>
+                <g transform="translate(235 446) skewY(14)">
+                  <use href="#process-sample"/>
+                  <path d="M0 0l50-53h110L110 0Z" fill="url(#process-grain)"/>
+                </g>
+                <g transform="translate(406 446) skewY(14)">
+                  <use href="#process-sample"/>
+                  <path d="M0 0l50-53h110L110 0Z" fill="currentColor" opacity=".17"/>
+                  <path d="M20 0l87-53M33 0l87-53M39 0l87-53" stroke="var(--canvas)" stroke-width="3"/>
+                </g>
+              </g>
+              <g class="draft-parts">
+                <path d="M313 225l33-35h265M246 295l34-36h331M237 368l33-36h341" pathLength="1"/>
+                <g fill="currentColor">
+                  <circle cx="313" cy="225" r="4"/><circle cx="246" cy="295" r="4"/><circle cx="237" cy="368" r="4"/>
+                </g>
+                <g stroke="none" fill="currentColor" font-family="Inter, sans-serif" font-size="20">
+                  <text x="444" y="178">Фасады</text><text x="444" y="247">Полки</text><text x="444" y="320">Тумба</text>
+                  <text x="578" y="178">× 2</text><text x="578" y="247">× 4</text><text x="578" y="320">× 1</text>
+                </g>
+              </g>
+              <g class="draft-sheet">
+                <path d="M44 40H596V500H44ZM44 424H596M392 424v76M62 442h135M62 454h93M62 466h110M62 478h61M410 480h168"/>
+                <path class="draft-sign" pathLength="1" stroke-width="1.8" d="M436 473q81-63 63-28c-10 19-33 42-35 37-3-7 33-27 53-27 12 0-11 24-11 17s17-11 18-9-5 8 6 6 15-6 28-5"/>
+              </g>
+              <g class="draft-joint">
+                <path d="M104 162L308 30l28 9-204 132Z" fill="var(--canvas)"/>
+                <path d="M104 162l28 9v266l-28-9Z" fill="currentColor" fill-opacity=".08"/>
+                <path d="M132 171L336 39v266L132 437Z" fill="url(#process-oak)"/>
+                <path d="M183 328l160 51M285 262l160 51" stroke-dasharray="5 6"/>
+                <ellipse cx="183" cy="328" rx="8" ry="12" fill="currentColor"/>
+                <ellipse cx="285" cy="262" rx="8" ry="12" fill="currentColor"/>
+                <g class="draft-pins">
+                  <use href="#process-dowel" x="223" y="341"/>
+                  <use href="#process-dowel" x="325" y="275"/>
+                </g>
+                <g class="draft-board" fill="var(--canvas)">
+                  <path d="M272 385L476 253l144 46-204 132Z"/>
+                  <path d="M272 385l144 46v30l-144-46Z"/>
+                  <path d="M416 431l204-132v30L416 461Z" fill="currentColor" fill-opacity=".09"/>
+                  <path d="M272 390l144 46 204-132M272 410l144 46 204-132"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <div class="process-rule" aria-hidden="true"></div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="panel contact" id="contact">
+    <div class="footer-top"><a href="contacts/">Контакты</a><a href="#top">Наверх ↑</a></div>
+    <div class="footer-intro">
+      <p class="serif">Давайте создавать вместе</p>
+      <a class="underlink" href="mailto:info@lignumdesign.ru?subject=Проект%20для%20ЛИГНУМ%20ДИЗАЙН">Написать нам</a>
     </div>
-  </div>
-</section>
-</main>
-<footer class="contact panel light" id="contact"><div class="section-top"><span>Следующий проект — ваш</span><a href="#top" aria-label="Вернуться наверх">Наверх ↑</a></div><a class="contact-title serif reveal" href="mailto:info@lignumdesign.ru"><span class="line"><span>Давайте</span></span><span class="line"><span>создавать. ↗</span></span></a><div class="contact-details"><a href="mailto:info@lignumdesign.ru">info@lignumdesign.ru</a><a href="tel:+74997557945">+7 (499) 755-79-45</a><a href="https://t.me/lignumdesign" target="_blank" rel="noopener noreferrer">Telegram ↗</a><a href="https://www.instagram.com/lignum_design_official" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="/lignum-preview/concept-2/">Концепт 2 ↗</a></div><div class="footer-bottom"><span>ЛИГНУМ ДИЗАЙН</span><span>Мебель. Остекление. Отделка.</span><span>Москва</span></div></footer>
-<dialog id="site-menu" class="site-menu" aria-label="Меню сайта">
+    <div class="footer-contacts">
+      <div><h3>Почта</h3><a href="mailto:info@lignumdesign.ru">info@lignumdesign.ru</a></div>
+      <div><h3>Телефон</h3><a href="tel:+74997557945">+7 (499) 755-79-45</a></div>
+      <div><h3>Шоурум</h3><address>Москва, Нижняя Сыромятническая,<br>11, корп. 1, офис 305</address></div>
+      <div><h3>Соцсети</h3><div class="social-links">
+        <a href="https://t.me/lignumdesign" target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram"><svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.5 3.4 2.4 10.8c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5L18.3 6.7c.5-.3.9-.1.5.3l-9.2 8.3-.4 4.7c.5 0 .7-.2 1-.5l2.4-2.3 4.9 3.6c.9.5 1.6.2 1.8-.9L22.5 5c.3-1.4-.5-2-1-1.6Z"/></svg></a>
+        <a href="https://www.instagram.com/lignum_design_official" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></a>
+      </div></div>
+    </div>
+    <nav class="footer-nav" aria-label="Разделы в подвале">
+      <a href="#about">О нас</a><a href="#products">Изделия</a><a href="#projects">Проекты</a>
+      <a href="#showroom">Шоурум</a><a href="#designers">Сотрудничество</a><a href="#contact">Контакты</a>
+    </nav>
+    <div class="footer-legal">
+      <div><p>ООО «ЛИГНУМ ДИЗАЙН»</p><p>ИНН 9709110360 · КПП 770901001 · ОГРН 1247700347421</p><p>Юридический адрес: 105120, Москва, ул. Нижняя Сыромятническая, д. 11, корп. 1</p></div>
+      <a href="https://lignumdesign.ru/police" target="_blank" rel="noopener noreferrer">Политика конфиденциальности</a>
+    </div>
+  </footer>
+
+  <dialog id="site-menu" class="site-menu" aria-label="Меню сайта">
   <div class="site-menu-shell">
     <div class="site-menu-header">
       <a href="/lignum-preview/concept-1/" aria-label="ЛИГНУМ ДИЗАЙН, главная"><img src="/lignum-preview/assets/lignum-logo-original-white.png" width="896" height="288" alt=""></a>
@@ -230,43 +552,49 @@
       <div class="site-menu-column site-menu-primary">
         <h2>Разделы</h2>
         <ul class="site-menu-main-links">
-          <li><a href="#about">О нас</a></li>
-          <li><a href="#products">Продукты</a></li>
-          <li><a href="#projects">Проекты</a></li>
-          <li><a href="#showroom">Шоурум</a></li>
-          <li><a href="#designers">Для дизайнеров</a></li>
-          <li><a href="#contact">Контакты</a></li>
+          <li><a data-preview="/lignum-preview/assets/case-reka-entrance.webp" href="#about">О нас</a></li>
+          <li><a data-preview="/lignum-preview/assets/case-capital-vitrine-v2.webp" href="#products">Изделия</a></li>
+          <li><a data-preview="/lignum-preview/assets/case-reka-living.webp" href="#projects">Проекты</a></li>
+          <li><a data-preview="/lignum-preview/assets/showroom-photo-4.webp" href="#showroom">Шоурум</a></li>
+          <li><a data-preview="/lignum-preview/assets/case-arbat-library-side.webp" href="#designers">Сотрудничество</a></li>
+          <li><a data-preview="/lignum-preview/assets/showroom-photo-3.webp" href="#contact">Контакты</a></li>
         </ul>
       </div>
       <div class="site-menu-column site-menu-secondary">
         <div class="site-menu-group">
-          <h2>Продуктовые направления</h2>
-          <ul class="site-menu-detail-links">
-            <li><a href="#products" data-product-tab="0">Мебель</a></li>
-            <li><a href="#products" data-product-tab="1">Остекление</a></li>
-            <li><a href="#products" data-product-tab="2">Двери и стеновые панели</a></li>
-            <li><a href="#products" data-product-tab="3">Мягкая мебель</a></li>
-            <li><a href="#products" data-product-tab="4">Паркетная доска</a></li>
-            <li><a href="#products" data-product-tab="5">Перегородки и ограждения</a></li>
+          <h2>Наши изделия</h2>
+          <ul class="site-menu-detail-links" data-product-links>
+            <li><a data-preview="/lignum-preview/assets/case-capital-vitrine-v2.webp" href="products/furniture/">Мебель</a></li>
+            <li><a data-preview="/lignum-preview/assets/product-glazing.webp" href="products/glazing/">Остекление</a></li>
+            <li><a data-preview="/lignum-preview/assets/product-door-catalog.webp" href="products/doors/">Двери и стеновые панели</a></li>
+            <li><a data-preview="/lignum-preview/assets/product-upholstery-catalog.webp" href="products/upholstery/">Мягкая мебель</a></li>
+            <li><a data-preview="/lignum-preview/assets/product-parquet-catalog.webp" href="products/parquet/">Паркетная доска</a></li>
+            <li><a data-preview="/lignum-preview/assets/case-vish-wardrobe.webp" href="products/partitions/">Перегородки и ограждения</a></li>
           </ul>
         </div>
         <div class="site-menu-group">
           <h2>Избранные проекты</h2>
-          <ul class="site-menu-detail-links">
-            <li><a href="#project-reka">ЖК «Река»</a></li>
-            <li><a href="#project-capital-towers">ЖК «Капитал Тауэрс»</a></li>
-            <li><a href="#project-vishnevy-sad">ЖК «Вишнёвый сад»</a></li>
-            <li><a href="/lignum-preview/concept-1/#project-new-arbat">Новый Арбат</a></li>
+          <ul class="site-menu-detail-links" data-project-links>
+            <li><a data-preview="/lignum-preview/assets/case-reka-living.webp" href="#project-reka">ЖК «Река»</a></li>
+            <li><a data-preview="/lignum-preview/assets/case-capital-kitchen-angle-restored.webp" href="#project-capital-towers">ЖК «Капитал Тауэрс»</a></li>
+            
+            <li><a data-preview="/lignum-preview/assets/case-arbat-living.webp" href="#project-new-arbat">Новый Арбат</a></li>
+            <li><a data-preview="/lignum-preview/assets/case-bakovka-cover.webp" href="#project-bakovka">Баковка</a></li>
           </ul>
         </div>
-        <a class="site-menu-tour" href="#showroom">Прогулка по шоуруму <span aria-hidden="true">↗</span></a>
+        <a data-preview="/lignum-preview/assets/showroom-photo-2.webp" class="site-menu-tour" href="#showroom">Прогулка по шоуруму </a>
       </div>
+      <figure class="menu-preview" aria-hidden="true">
+        <div><img src="/lignum-preview/assets/case-reka-entrance.webp" loading="lazy" alt=""></div>
+        <figcaption>О нас</figcaption>
+      </figure>
     </nav>
     <div class="site-menu-footer">
       <a href="mailto:info@lignumdesign.ru">info@lignumdesign.ru</a>
       <a href="tel:+74997557945">+7 (499) 755-79-45</a>
-      <a class="site-menu-contact" href="#contact">Обсудить проект <span aria-hidden="true">↗</span></a>
+      <a class="site-menu-contact" href="#contact">Давайте создавать вместе </a>
     </div>
   </div>
 </dialog>
-</body></html>
+</body>
+</html>

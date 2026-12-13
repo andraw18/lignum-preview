@@ -1,0 +1,116 @@
+.case-annotated {
+  --camera-aim: 34%;
+  scroll-margin-top: 14px;
+}
+
+.case-annotated [hidden] { display: none !important; }
+
+.annotation-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 0 12px;
+  color: var(--quiet);
+  font-size: 12px;
+}
+
+.annotation-stage,
+.annotation-camera { position: relative; }
+
+.annotation-frame {
+  overflow: hidden;
+  background: var(--image-backdrop);
+}
+
+.annotation-camera {
+  --camera-zoom: 1;
+  transform-origin: 0 0;
+  transform: translate(
+    clamp(calc((1 - var(--camera-zoom)) * 100%), calc(var(--camera-aim) - var(--camera-x, 50%) * var(--camera-zoom)), 0%),
+    clamp(calc((1 - var(--camera-zoom)) * 100%), calc(50% - var(--camera-y, 50%) * var(--camera-zoom)), 0%)
+  ) scale(var(--camera-zoom));
+}
+
+.annotation-camera img { width: 100%; height: auto; }
+
+.annotation-marker {
+  position: absolute;
+  inset: var(--point-y) auto auto var(--point-x);
+  translate: -50% -50%;
+  scale: calc(1 / var(--camera-zoom));
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  padding: 0;
+  border: 1px solid #ffffffae;
+  border-radius: 0;
+  background: #111e;
+  color: #f2f1ec;
+  cursor: pointer;
+  font: 500 12px/1 Inter, Arial, sans-serif;
+}
+
+.annotation-marker:is(:hover, [aria-expanded="true"]) { background: #f2f1ec; color: #111110; }
+.annotation-marker:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+.annotation-notes {
+  position: absolute;
+  z-index: 1;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: clamp(270px, 32%, 430px);
+  padding: clamp(18px, 3vw, 38px);
+  background: #111110;
+  color: #f2f1ec;
+  color-scheme: dark;
+}
+
+.annotation-note-content { position: sticky; top: 22px; }
+
+.annotation-close {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 40px;
+  margin: 0 0 clamp(15px, 2.5vw, 28px) auto;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid #ffffff52;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: 400 12px/1.3 Inter, Arial, sans-serif;
+}
+
+.annotation-close span { font-size: 19px; line-height: 1; }
+.annotation-close:is(:hover, :focus-visible) { border-color: currentColor; }
+
+.annotation-notes h2 {
+  font: 400 clamp(29px, 3.3vw, 48px)/.98 Editorial, Georgia, serif;
+  letter-spacing: -.045em;
+}
+
+.annotation-notes dl { margin: clamp(15px, 2.2vw, 29px) 0 0; }
+.annotation-notes dl > div { padding: 12px 0; border-top: 1px solid #ffffff36; }
+.annotation-notes dt { color: #bdbbb3; font-size: 12px; }
+.annotation-notes dd { margin: 5px 0 0; font-size: 14px; line-height: 1.5; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .annotation-camera { transition: transform .76s cubic-bezier(.22, .7, .25, 1); }
+  .annotation-marker { transition: scale .76s cubic-bezier(.22, .7, .25, 1), color .22s, background .22s; }
+  .annotation-notes:not([hidden]) { animation: show-annotation .42s cubic-bezier(.22, .7, .25, 1) both; }
+
+  @keyframes show-annotation {
+    from { opacity: 0; transform: translateX(16px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+}
+
+@media (max-width: 780px) {
+  .case-annotated { --camera-aim: 50%; }
+  .annotation-notes { position: relative; width: auto; }
+  .annotation-note-content { position: static; }
+  .annotation-marker { width: 34px; height: 34px; }
+}

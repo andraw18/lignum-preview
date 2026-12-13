@@ -1,0 +1,23 @@
+:root {
+  --interior-photo-grade: saturate(.9) contrast(1.035);
+}
+
+.hero-slide,
+.project-photo img,
+.project-opening img,
+.product-image img,
+.product-frame img,
+.tour-frame,
+.design-photo,
+.case-hero-image,
+.case-directory img,
+.case-detail-frame img,
+.case-photo img,
+.case-next-image img,
+.breakdown-photo img,
+.breakdown-detail img,
+.project-dialog #gallery-image,
+.showroom-photo-grid img,
+.split > img {
+  filter: var(--interior-photo-grade);
+}
