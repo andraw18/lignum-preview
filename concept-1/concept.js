@@ -9,13 +9,30 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
       observer.unobserve(entry.target);
     }
   }, {threshold: .08});
-  for (const element of document.querySelectorAll('.about-heading, .advantages, [data-reveal-info]')) {
+  for (const element of document.querySelectorAll('.about-heading, [data-reveal-info]')) {
     if (element.getBoundingClientRect().top < innerHeight) continue;
     element.classList.add('pending');
     observer.observe(element);
   }
+
+  // Observe each item so the second row on mobile waits for the scroll.
+  const benefits = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.intersectionRatio >= .6 || entry.boundingClientRect.top < 0) {
+        entry.target.classList.remove('pending');
+      } else if (!entry.isIntersecting) {
+        // Only replay after scrolling completely back above the item.
+        entry.target.classList.add('pending');
+      }
+    }
+  }, {threshold: [0, .6]});
+  for (const item of document.querySelectorAll('.advantages li')) {
+    if (item.getBoundingClientRect().top >= innerHeight) item.classList.add('pending');
+    benefits.observe(item);
+  }
   reducedMotion.addEventListener('change', () => {
     if (reducedMotion.matches) {
+      benefits.disconnect();
       for (const element of document.querySelectorAll('.pending')) element.classList.remove('pending');
     }
   });

@@ -278,9 +278,9 @@ main :is(h1, h2), .serif { text-align: left; text-transform: uppercase; }
   --delay: 0s;
   overflow: clip;
 }
-.advantages li:nth-child(2) { --delay: .14s; }
-.advantages li:nth-child(3) { --delay: .28s; }
-.advantages li:nth-child(4) { --delay: .42s; }
+.advantages li:nth-child(2) { --delay: .26s; }
+.advantages li:nth-child(3) { --delay: .52s; }
+.advantages li:nth-child(4) { --delay: .78s; }
 .advantages span {
   display: flex;
   align-items: center;
@@ -412,16 +412,18 @@ main :is(h1, h2), .serif { text-align: left; text-transform: uppercase; }
     transition: opacity .55s var(--ease), transform .8s var(--ease);
   }
   [data-reveal-info].pending:not(:focus-within) { opacity: 0; transform: translateY(16px); }
-  .advantages span { transition: opacity .45s ease var(--delay); }
-  .advantages span::after { transition: transform .85s var(--ease) var(--delay); }
-  .advantages strong {
-    transition: transform .85s var(--ease) calc(var(--delay) + .1s),
-                opacity .55s ease calc(var(--delay) + .1s);
+  .advantages span {
+    transition: opacity .4s ease var(--delay), transform .6s var(--ease) var(--delay);
   }
-  .advantages.pending span, .advantages.pending span::after, .advantages.pending strong { transition: none; }
-  .advantages.pending span, .advantages.pending strong { opacity: 0; }
-  .advantages.pending span::after { transform: scaleX(0); }
-  .advantages.pending strong { transform: translateY(105%); }
+  .advantages span::after { transition: transform .78s var(--ease) calc(var(--delay) + .06s); }
+  .advantages strong {
+    transition: transform .8s var(--ease) calc(var(--delay) + .14s),
+                opacity .48s ease calc(var(--delay) + .14s);
+  }
+  .advantages li.pending span, .advantages li.pending span::after, .advantages li.pending strong { transition: none; }
+  .advantages li.pending span { opacity: 0; transform: translateY(9px); }
+  .advantages li.pending span::after { transform: scaleX(0); }
+  .advantages li.pending strong { opacity: 0; transform: translateY(100%); }
 }
 
 .projects {
