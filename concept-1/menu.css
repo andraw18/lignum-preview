@@ -360,8 +360,19 @@ html:has(.site-menu[open]) { overflow: hidden; }
     align-items:center;
   }
   .site-menu-main-links a { font-size:clamp(30px,2.7vw,46px); letter-spacing:-.03em; }
-  .menu-preview { display:block; }
-  .menu-preview div { position:relative; height:min(34vw,58svh,590px); overflow:hidden; }
+  .menu-preview {
+    --preview-height:min(34vw,58svh,590px);
+    display:grid;
+    align-content:center;
+    min-height:calc(var(--preview-height) + 28px);
+    container-type:inline-size;
+  }
+  .menu-preview div { position:relative; height:var(--preview-height); overflow:hidden; }
+  .menu-preview div:has(img:last-child[src$="/showroom-photo-3.webp"]) { height:min(var(--preview-height),82cqw); }
+  .menu-preview img[src$="/showroom-photo-3.webp"] { object-position:90% 55%; }
+  @media (prefers-reduced-motion:no-preference) {
+    .menu-preview div { transition:height .58s cubic-bezier(.22,.72,.22,1); }
+  }
   .menu-preview img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
   .menu-preview figcaption { margin-top:10px; font-size:12px; color:var(--surface-muted); }
 }
