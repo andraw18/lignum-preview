@@ -277,22 +277,6 @@
 .case-editorial .portrait { grid-column: 1 / span 5; align-self: center; }
 .case-editorial .detail { grid-column: 8 / -1; margin-top: clamp(34px, 6vw, 92px); align-self: center; }
 .case-editorial .case-photo figcaption { margin-top: 13px; }
-.case-feature { margin-top: var(--case-space); }
-.case-feature summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding-block: 15px;
-  border-block: 1px solid var(--line);
-  font-size: 14px;
-  cursor: pointer;
-  list-style: none;
-}
-.case-feature summary::-webkit-details-marker { display: none; }
-.case-feature summary span { flex: none; width: 15px; margin-right: 5px; text-align: center; line-height: 1; font-size: 19px; transition: transform .3s; }
-.case-feature[open] summary span { transform: rotate(45deg); }
-.case-feature .breakdown { margin-top: 28px; }
 
 .case-page .case-next { padding-block: var(--case-space); }
 .case-page .case-next > a {

@@ -179,15 +179,3 @@ for (const section of document.querySelectorAll('.case-details')) {
   announcement.textContent = '';
   for (const control of section.querySelectorAll('[data-detail-controls]')) control.hidden = false;
 }
-
-const selection = document.querySelector('.case-feature');
-if (selection) {
-  const openSelectionFromHash = () => {
-    if (location.hash === '#project-breakdown') {
-      selection.open = true;
-      selection.querySelector('#project-breakdown').scrollIntoView({ behavior: 'instant' });
-    }
-  };
-  openSelectionFromHash();
-  window.addEventListener('hashchange', openSelectionFromHash);
-}
