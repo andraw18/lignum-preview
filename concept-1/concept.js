@@ -155,30 +155,28 @@ if ('IntersectionObserver' in window) {
 }
 
 async function playIntro() {
-  let seen = false;
-  try { seen = sessionStorage.getItem('lignum-concept-2-intro') === 'seen'; } catch {}
-  const canPlay = () => !reducedMotion.matches && !location.hash && scrollY <= 30;
-  if (seen || !canPlay() || !picture.decode || !photo.animate) return;
-
-  const ready = await Promise.race([
-    picture.decode().then(() => true, () => picture.complete && picture.naturalWidth > 0),
-    new Promise(resolve => setTimeout(resolve, 1200, false))
-  ]);
-  if (!ready || !canPlay()) return;
+  const root = document.documentElement;
+  const canPlay = () => root.classList.contains('intro-armed') &&
+    !reducedMotion.matches && !location.hash && scrollY <= 30;
+  if (!canPlay() || !picture.decode || !photo.animate) return;
 
   let animation;
   const skipOnScroll = () => {
-    if (scrollY > 30) animation?.cancel();
+    if (scrollY <= 30) return;
+    root.classList.remove('intro-armed');
+    animation?.cancel();
   };
+  window.addEventListener('scroll', skipOnScroll, {passive:true});
   try {
+    await picture.decode();
+    if (!canPlay()) return;
     animation = photo.animate([
       {clipPath: 'inset(37% 39%)', opacity: 0},
       {clipPath: 'inset(37% 39%)', opacity: 1, offset: .24},
       {clipPath: 'inset(0% 0%)', opacity: 1}
     ], {duration: 2400, easing: 'cubic-bezier(.65,0,.2,1)'});
     document.body.classList.add('intro-playing');
-    window.addEventListener('scroll', skipOnScroll, {passive:true});
-    document.documentElement.classList.remove('intro-armed');
+    root.classList.remove('intro-armed');
     await Promise.race([animation.finished, new Promise(resolve => setTimeout(resolve, 2700))]);
   } finally {
     window.removeEventListener('scroll', skipOnScroll);

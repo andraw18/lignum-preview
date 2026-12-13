@@ -12,22 +12,24 @@
   <link rel="preload" href="films/LIGNUM-poster-light.jpg" as="image" media="(orientation: landscape)">
   <link rel="preload" href="films/LIGNUM-poster-light-mobile.jpg" as="image" media="(orientation: portrait)">
   <script>
-    try {
-      if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
-          sessionStorage.getItem('lignum-concept-2-intro') !== 'seen') {
+    if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      let seen = false;
+      try { seen = sessionStorage.getItem('lignum-concept-2-intro') === 'seen'; } catch {}
+      if (!seen) {
         document.documentElement.classList.add('intro-armed');
-        setTimeout(() => document.documentElement.classList.remove('intro-armed'), 1600);
+        // Release the page even if the deferred script or first frame fails to load.
+        setTimeout(() => document.documentElement.classList.remove('intro-armed'), 4500);
       }
-    } catch { /* The first image remains visible if session storage is disabled. */ }
+    }
   </script>
   <script src="/lignum-preview/concept-theme.js"></script>
-  <link rel="stylesheet" href="concept.css?v=responsive6">
+  <link rel="stylesheet" href="concept.css?v=intro7">
   <link rel="stylesheet" href="menu.css?v=square1">
   <link rel="stylesheet" href="/lignum-preview/concept-theme.css">
   <link rel="stylesheet" href="photo.css">
   <script src="menu.js?v=responsive6" defer></script>
   <script src="/lignum-preview/image-galleries.js?v=editorial" defer></script>
-  <script src="concept.js?v=responsive6" defer></script>
+  <script src="concept.js?v=intro7" defer></script>
 </head>
 <body id="top" class="concept-one concept-home">
   <a class="skip" href="#main">К содержанию</a>

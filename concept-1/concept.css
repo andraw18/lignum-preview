@@ -200,21 +200,25 @@ main :is(h1, h2), .serif { text-align: left; text-transform: uppercase; }
 }
 
 .hero-copy { transition: opacity .6s ease; }
-.intro-armed .header, .intro-armed .hero-copy,
-.intro-playing .header, .intro-playing .hero-copy { opacity: 0; pointer-events: none; }
+:is(.intro-armed, .intro-playing) :is(.header, .hero-copy) {
+  /* The scroll handler also writes an inline opacity on the hero copy. */
+  opacity: 0 !important;
+  visibility: hidden;
+  transition: none;
+}
 .intro-armed .hero-photo { visibility: hidden; }
 
 @media (prefers-reduced-motion: no-preference) {
 
-  body:not(.intro-playing) .hero-title span { animation: lift-type 1.05s var(--ease) both; }
-  body:not(.intro-playing) .hero-title span + span { animation-delay:.1s; }
+  html:not(.intro-armed) body:not(.intro-playing) .hero-title span { animation: lift-type 1.05s var(--ease) both; }
+  html:not(.intro-armed) body:not(.intro-playing) .hero-title span + span { animation-delay:.1s; }
   @keyframes lift-type { from { clip-path:inset(0 0 100%); translate:0 20px; } to { clip-path:inset(-.3em); translate:0 0; } }
   .intro-playing .logo-drawing { visibility: hidden; }
-  body:not(.intro-playing) .logo-pen {
+  html:not(.intro-armed) body:not(.intro-playing) .logo-pen {
     animation: draw-logo-stroke var(--pen-duration, .48s) cubic-bezier(.36, .08, .25, 1) var(--pen-delay, 0s) both;
   }
-  body:not(.intro-playing) .logo-register { animation: finish-logo .28s 1.34s both; }
-  body:not(.intro-playing) .logo-finish { animation: finish-logo .18s 1.56s both; }
+  html:not(.intro-armed) body:not(.intro-playing) .logo-register { animation: finish-logo .28s 1.34s both; }
+  html:not(.intro-armed) body:not(.intro-playing) .logo-finish { animation: finish-logo .18s 1.56s both; }
 
   @keyframes draw-logo-stroke {
     from { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
