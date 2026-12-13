@@ -1,10 +1,12 @@
 (() => {
   const root = document.documentElement;
   const storageKey = 'lignum-theme';
+  const defaultTheme = document.currentScript.dataset.defaultTheme || 'light';
+  const resolveTheme = value => value === 'light' || value === 'dark' ? value : defaultTheme;
   try {
-    root.dataset.theme = localStorage.getItem(storageKey) === 'dark' ? 'dark' : 'light';
+    root.dataset.theme = resolveTheme(localStorage.getItem(storageKey));
   } catch {
-    root.dataset.theme = 'light';
+    root.dataset.theme = defaultTheme;
   }
 
   document.addEventListener('DOMContentLoaded', () => {
@@ -36,10 +38,10 @@
 
     window.addEventListener('pageshow', event => {
       if (!event.persisted) return;
-      try { setTheme(localStorage.getItem(storageKey) === 'dark'); } catch {}
+      try { setTheme(resolveTheme(localStorage.getItem(storageKey)) === 'dark'); } catch {}
     });
     window.addEventListener('storage', event => {
-      if (event.key === storageKey) setTheme(event.newValue === 'dark');
+      if (event.key === storageKey || event.key === null) setTheme(resolveTheme(event.newValue) === 'dark');
     });
   });
 })();
