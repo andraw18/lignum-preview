@@ -240,9 +240,9 @@ main :is(h1, h2), .serif { text-align: left; text-transform: uppercase; }
 .about-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  grid-template-areas: 'heading intro' 'advantages intro';
+  grid-template-areas: 'heading intro' 'advantages advantages';
   column-gap: clamp(56px, 9vw, 140px);
-  row-gap: clamp(52px, 8svh, 108px);
+  row-gap: clamp(76px, 18svh, 210px);
   align-items: start;
   width: min(100%, 1120px);
   margin-inline: auto;
@@ -266,62 +266,45 @@ main :is(h1, h2), .serif { text-align: left; text-transform: uppercase; }
   line-height: 1.25;
   text-wrap: pretty;
 }
-.advantage-slider {
+.advantages {
   grid-area: advantages;
   display: grid;
-  gap: 12px;
-  padding-top: 16px;
-  border-top: 1px solid var(--surface-rule);
-}
-.advantages {
-  display: grid;
-  gap: 20px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 48px);
   padding: 0;
   list-style: none;
 }
-.advantage-slider.is-ready .advantages { overflow: clip; }
-.advantage-slider.is-ready .advantages li {
-  grid-area: 1 / 1;
-  visibility: hidden;
-  opacity: 0;
-  transform: translateY(10px);
+.advantages li {
+  --delay: 0s;
+  overflow: clip;
 }
-.advantage-slider.is-ready .advantages .is-current {
-  visibility: visible;
-  opacity: 1;
-  transform: none;
-}
-.advantages h3 {
-  font-size: clamp(18px, 1.7vw, 25px);
-  font-weight: 400;
-  line-height: 1.2;
-  letter-spacing: -.035em;
-  text-wrap: balance;
-}
-.advantages p {
-  margin-top: 6px;
-  max-width: 48ch;
-  color: var(--surface-muted);
-  font-size: clamp(13px, 1.05vw, 15px);
-  line-height: 1.45;
-}
-.advantage-controls {
+.advantages li:nth-child(2) { --delay: .14s; }
+.advantages li:nth-child(3) { --delay: .28s; }
+.advantages li:nth-child(4) { --delay: .42s; }
+.advantages span {
   display: flex;
   align-items: center;
-  gap: 6px;
-}
-.advantage-count {
-  margin-inline-end: auto;
+  gap: 14px;
   color: var(--surface-muted);
   font-size: 12px;
+  line-height: 1;
   font-variant-numeric: tabular-nums;
-  white-space: nowrap;
 }
-.advantage-controls button { min-height: 44px; background: transparent; }
-.advantage-pause { padding: 0 8px; border: 0; font-size: 12px; }
-.advantage-pause:hover { text-decoration: underline; text-underline-offset: 4px; }
-.advantage-arrow { width: 44px; padding: 0; border: 0; font-size: 17px; }
-.advantage-controls .advantage-arrow:hover { background: var(--surface); }
+.advantages span::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--surface-rule);
+  transform-origin: left;
+}
+.advantages strong {
+  display: block;
+  margin-top: clamp(17px, 2.8svh, 32px);
+  font-size: clamp(17px, 1.79vw, 26px);
+  font-weight: 450;
+  letter-spacing: -.04em;
+  line-height: 1.12;
+}
 
 .catalog { position: relative; isolation: isolate; scroll-margin-top: -10px; padding-top: clamp(38px, 5vw, 75px); background: var(--surface); }
 .catalog-heading { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:clamp(27px,4vw,60px); }
@@ -429,10 +412,16 @@ main :is(h1, h2), .serif { text-align: left; text-transform: uppercase; }
     transition: opacity .55s var(--ease), transform .8s var(--ease);
   }
   [data-reveal-info].pending:not(:focus-within) { opacity: 0; transform: translateY(16px); }
-  .advantage-slider.is-ready .advantages li {
-    transition: opacity .27s var(--ease), transform .45s var(--ease), visibility 0s .45s;
+  .advantages span { transition: opacity .45s ease var(--delay); }
+  .advantages span::after { transition: transform .85s var(--ease) var(--delay); }
+  .advantages strong {
+    transition: transform .85s var(--ease) calc(var(--delay) + .1s),
+                opacity .55s ease calc(var(--delay) + .1s);
   }
-  .advantage-slider.is-ready .advantages .is-current { transition-delay: 0s; }
+  .advantages.pending span, .advantages.pending span::after, .advantages.pending strong { transition: none; }
+  .advantages.pending span, .advantages.pending strong { opacity: 0; }
+  .advantages.pending span::after { transform: scaleX(0); }
+  .advantages.pending strong { transform: translateY(105%); }
 }
 
 .projects {
@@ -907,7 +896,13 @@ html:has(.tour-film[open]) { overflow: hidden; }
     row-gap: clamp(24px, 4.5svh, 42px);
     width: min(100%, 540px);
   }
-  .advantage-slider { margin-top: clamp(12px, 4svh, 44px); }
+  .advantages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(24px, 4svh, 42px) 6vw;
+    margin-top: clamp(20px, 4svh, 48px);
+  }
+  .advantages strong { margin-top: 12px; font-size: clamp(14px, 4.35vw, 23px); }
+  .advantages span { font-size: 11px; gap: 10px; }
   .project-gallery { --project-card-width: min(68vw, calc(var(--gallery-image-max) * 1.36)); --project-gap: clamp(22px, 5.6vw, 58px); }
   .product-index { grid-template-columns: minmax(150px, .8fr) minmax(0, 2.2fr); gap: 25px; }
   .product-preview { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 19px; }
@@ -925,7 +920,7 @@ html:has(.tour-film[open]) { overflow: hidden; }
 
   .section-title { font-size: clamp(32px, 9.1vw, 47px); }
   .about { padding-block: calc(var(--header-size) + 32px) clamp(38px, 7svh, 72px); }
-  .about-grid { max-width: 390px; }
+  .about-grid { max-width: 466px; }
   .showroom-visit { grid-template-columns: 1fr; }
   .project-gallery { --project-space: 0px; --project-card-width: min(75vw, var(--gallery-image-max)); --project-ratio: 11 / 10; --project-gap: clamp(15px, 5vw, 25px); }
   .project-stage { padding-top: 12px; }
@@ -956,6 +951,9 @@ html:has(.tour-film[open]) { overflow: hidden; }
 @media (max-height: 480px) and (orientation: landscape) {
   :root { --header-size:54px; }
   .logo { width:96px; }
+  .about { padding-block:calc(var(--header-size) + 22px) 34px; }
+  .about-grid { row-gap:clamp(30px, 10svh, 48px); }
+  .about-intro .underlink { margin-top:16px; }
   .hero { min-height: 100svh; }
   .hero-title { margin-bottom: 18px; }
   .design-story.is-ready { min-height: auto; }
@@ -1043,8 +1041,6 @@ a:is(.underlink, .button-dark, [data-selection-mail]):is(:hover, :focus-visible)
 .about { scroll-margin-top:calc(-1 * var(--header-size) - 10px); }
 .about-intro .underlink { display:flex; margin-top:32px; }
 .about-intro { max-width:32ch; font-size:clamp(19px,1.65vw,27px); line-height:1.42; }
-.advantage-arrow { font-size:22px; }
-.advantage-controls .advantage-arrow:hover { color:var(--canvas); background:var(--surface-text); }
 .gallery-heading,.footer-top,.gallery-index { display:flex; align-items:center; justify-content:space-between; gap:16px; }
 .gallery-heading { margin-bottom: calc(clamp(16px, 3svh, 32px) + var(--project-space) * .625); }
 .gallery-heading .section-title { margin:0; }
@@ -1075,8 +1071,6 @@ html[data-theme=light] .design-drawing, html[data-theme=light] .design-drawing-d
 .footer-top a:hover { text-decoration:underline; text-underline-offset:5px; }
 .footer-contacts a,.footer-legal { overflow-wrap:anywhere; }
 @media(min-width:801px) {
-  .about-grid { grid-template-areas:'heading intro' 'heading advantages'; align-items:start; row-gap:clamp(55px,10svh,140px); }
-  .about-grid .advantage-slider { width:100%; }
   .product-index { align-items:center; }
 }
 @media(max-width:800px) {
@@ -1120,7 +1114,7 @@ html[data-theme=light] .design-drawing, html[data-theme=light] .design-drawing-d
   .about { padding-block:calc(var(--header-size) + 22px) 36px; }
   .about-grid { row-gap:20px; }
   .about-intro .underlink { margin-top:17px; }
-  .advantage-slider { margin-top:6px; }
+  .advantages { margin-top:10px; row-gap:20px; }
   .catalog { padding-top:20px; }
   .catalog-heading { margin-bottom:12px; }
   .product-index, .product-preview { gap:14px; }

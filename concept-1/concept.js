@@ -1,6 +1,5 @@
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const header = document.querySelector('.header');
-const about = document.querySelector('.about');
 
 if ('IntersectionObserver' in window && !reducedMotion.matches) {
   const observer = new IntersectionObserver(entries => {
@@ -10,7 +9,7 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
       observer.unobserve(entry.target);
     }
   }, {threshold: .08});
-  for (const element of document.querySelectorAll('.about-heading, [data-reveal-info]')) {
+  for (const element of document.querySelectorAll('.about-heading, .advantages, [data-reveal-info]')) {
     if (element.getBoundingClientRect().top < innerHeight) continue;
     element.classList.add('pending');
     observer.observe(element);
@@ -189,89 +188,6 @@ playIntro().catch(() => {}).finally(() => {
   document.documentElement.classList.remove('intro-armed');
   syncHeroSlides();
 });
-
-function setupAdvantageSlider(slider) {
-  const slides = [...slider.querySelectorAll('.advantages li')];
-  const list = slider.querySelector('.advantages');
-  const controls = slider.querySelector('.advantage-controls');
-  const pause = slider.querySelector('[data-advantage-pause]');
-  const count = slider.querySelector('[data-advantage-count]');
-  let current = 0;
-  let timer;
-  let paused = false;
-  let hovering = false;
-  let visible = !('IntersectionObserver' in window);
-
-  function show(index) {
-    current = (index + slides.length) % slides.length;
-    for (const [position, slide] of slides.entries()) {
-      slide.classList.toggle('is-current', position === current);
-      slide.setAttribute('aria-hidden', String(position !== current));
-    }
-    count.textContent = [current + 1, slides.length].map(value => String(value).padStart(2, '0')).join(' / ');
-  }
-
-  function syncPlayback() {
-    clearTimeout(timer);
-    pause.hidden = reducedMotion.matches;
-    pause.textContent = paused ? 'Продолжить' : 'Пауза';
-    pause.setAttribute('aria-label', paused ? 'Продолжить смену преимуществ' : 'Приостановить смену преимуществ');
-    const playing = visible && !hovering && !paused && !reducedMotion.matches && !document.hidden && !siteMenu.open;
-    list.setAttribute('aria-live', playing ? 'off' : 'polite');
-    if (playing) {
-      timer = setTimeout(() => {
-        show(current + 1);
-        syncPlayback();
-      }, 5200);
-    }
-  }
-
-  function step(direction) {
-    show(current + direction);
-    syncPlayback();
-  }
-
-  for (const button of controls.querySelectorAll('[data-advantage-step]')) {
-    button.addEventListener('click', () => step(Number(button.dataset.advantageStep)));
-  }
-  controls.addEventListener('keydown', event => {
-    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-    event.preventDefault();
-    step(event.key === 'ArrowRight' ? 1 : -1);
-  });
-  pause.addEventListener('click', () => {
-    paused = !paused;
-    syncPlayback();
-  });
-  slider.addEventListener('focusin', event => {
-    if (slider.contains(event.relatedTarget) || !event.target.matches(':focus-visible')) return;
-    paused = true;
-    syncPlayback();
-  });
-  for (const type of ['pointerenter', 'pointerleave']) {
-    slider.addEventListener(type, event => {
-      if (event.pointerType !== 'mouse') return;
-      hovering = type === 'pointerenter';
-      syncPlayback();
-    });
-  }
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => {
-      visible = entry.intersectionRatio >= .4;
-      syncPlayback();
-    }, { threshold: .4 }).observe(slider);
-  }
-  document.addEventListener('visibilitychange', syncPlayback);
-  siteMenu.addEventListener('toggle', syncPlayback);
-  reducedMotion.addEventListener('change', syncPlayback);
-  onPhotoSwipe(list, step);
-  show(0);
-  slider.classList.add('is-ready');
-  controls.hidden = false;
-  syncPlayback();
-}
-
-setupAdvantageSlider(about.querySelector('.advantage-slider'));
 
 const gallery = document.querySelector('.project-gallery');
 const projectWindow = gallery.querySelector('.project-window');
