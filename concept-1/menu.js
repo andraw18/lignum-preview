@@ -206,12 +206,33 @@ function setupPageMotion() {
 }
 setupPageMotion();
 
+// The product panel keeps the same link as its selected category changes.
+const productPreviewLink = document.querySelector('#product-panel .product-image');
+function openingData(link) {
+  if (link !== productPreviewLink) return link.dataset;
+  const tabId = link.closest('[role="tabpanel"]').getAttribute('aria-labelledby');
+  return document.getElementById(tabId)?.dataset ?? link.dataset;
+}
+if (productPreviewLink) {
+  const warmCover = () => {
+    const {openingCover} = openingData(productPreviewLink);
+    if (openingCover && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const cover = new Image();
+      cover.src = openingCover;
+    }
+  };
+  productPreviewLink.addEventListener('pointerenter', warmCover);
+  productPreviewLink.addEventListener('focus', warmCover);
+}
+
 let projectCover;
 document.addEventListener('click', event => {
-  const link = event.target.closest('.gallery-case-link, .case-directory a, .case-next > a, .collection-next a');
-  if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const image = link.querySelector('img');
-  if (!image.complete || !image.naturalWidth || !Element.prototype.animate) return;
+  const link = event.target.closest('#product-panel .product-image, .gallery-case-link, .case-directory a, .case-next > a, .collection-next a');
+  if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const image = link.querySelector('img:not([aria-hidden="true"])');
+  if (!image?.complete || !image.naturalWidth || !Element.prototype.animate) return;
+  const href = link.href;
+  const {openingCover, openingPosition} = openingData(link);
   const card = image.parentElement.getBoundingClientRect();
   const windowBounds = link.closest('.project-window')?.getBoundingClientRect() ?? {left:0, right:innerWidth};
   const visibleTop = Math.max(0, document.querySelector('.header').offsetHeight - card.top);
@@ -239,11 +260,11 @@ document.addEventListener('click', event => {
     },
     { left: '0px', top: '0px', width: innerWidth + 'px', height: innerHeight + 'px', clipPath: 'inset(0px)' },
   ], { duration: 720, easing: 'cubic-bezier(.69, .02, .22, 1)', fill: 'both' });
-  if (link.dataset.openingCover) {
+  if (openingCover) {
     const destination = new Image();
     destination.alt = '';
-    destination.src = link.dataset.openingCover;
-    Object.assign(destination.style, { position: 'absolute', inset: '0', opacity: '0', objectPosition: link.dataset.openingPosition });
+    destination.src = openingCover;
+    Object.assign(destination.style, { position: 'absolute', inset: '0', opacity: '0', objectPosition: openingPosition });
     projectCover.append(destination);
     destination.decode().then(() => {
       if (zoom.playState !== 'running') return;
@@ -251,7 +272,7 @@ document.addEventListener('click', event => {
       destination.animate([{opacity: 0}, {opacity: 1}], {duration: 280, delay, fill: 'forwards'});
     }).catch(() => {});
   }
-  const openCase = () => location.assign(link.href);
+  const openCase = () => location.assign(href);
   zoom.finished.then(openCase, openCase);
 });
 window.addEventListener('pageshow', event => {
