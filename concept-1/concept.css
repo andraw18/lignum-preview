@@ -156,7 +156,7 @@ main :is(h1, h2), .serif { text-align: left; text-transform: uppercase; }
   position: absolute;
   z-index: 3;
   inset: 0;
-  background: linear-gradient(180deg, #0008, transparent 24%, transparent 48%, #000b) rgb(0 0 0 / 27%);
+  background: linear-gradient(180deg, #0008, transparent 24%, transparent 48%, #000b) rgb(0 0 0 / 32%);
   pointer-events: none;
 }
 .hero-slide {
