@@ -85,7 +85,7 @@ function loadHeroFilm(index) {
   video.preload = 'auto';
   const displayWidth = Math.max(innerWidth, innerHeight * 16 / 9) * (window.devicePixelRatio || 1);
   if (index === 0 && !portrait && displayWidth > 1920 && !navigator.connection?.saveData) {
-    addSource(base + '-qhd.mp4', 'video/mp4');
+    addSource(base + '-large.mp4', 'video/mp4');
   }
   addSource(base + '.mp4', 'video/mp4').onerror = () => {
     video.classList.remove('ready');
