@@ -728,7 +728,10 @@ html:has(.tour-film[open]) { overflow: hidden; }
   align-items: baseline;
   gap: 12px;
 }
-.process-head h3 { font: 500 14px/1.3 Inter, Arial, sans-serif; }
+.process-head h3 {
+  font: 500 clamp(20px, 1.8vw, 30px)/1.2 Inter, Arial, sans-serif;
+  letter-spacing: -.035em;
+}
 .process-count, .process-drawing, .process-rule { display: none; }
 .step-panel h4 { font-size: var(--section-title-size); text-wrap: balance; }
 .step-panel p { margin-top: 21px; max-width: 35ch; color: var(--surface-muted); font-size: clamp(15px, 1.28vw, 20px); }
@@ -875,8 +878,8 @@ html:has(.tour-film[open]) { overflow: hidden; }
   .step-panel p { margin-top: 14px; }
 }
 @media (max-width: 560px) {
-  .process-head h3, .process-head .underlink { font-size: 12px; }
-  .process-head .underlink { gap: 9px; }
+  .process-head h3 { font-size: clamp(16px, 4.7vw, 20px); white-space: nowrap; }
+  .process-head .underlink { font-size: clamp(11px, 3.4vw, 12px); gap: 9px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   @keyframes step-enter { from { opacity: 0; transform: translateY(13px); } to { opacity: 1; transform: translateY(0); } }
