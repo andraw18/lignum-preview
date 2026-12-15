@@ -83,7 +83,10 @@ function loadHeroFilm(index) {
     return source;
   }
   video.preload = 'auto';
-  if (index === 0) addSource(base + '-av.mp4', 'video/mp4; codecs="av01.0.08M.10"');
+  const displayWidth = Math.max(innerWidth, innerHeight * 16 / 9) * (window.devicePixelRatio || 1);
+  if (index === 0 && !portrait && displayWidth > 1920 && !navigator.connection?.saveData) {
+    addSource(base + '-qhd.mp4', 'video/mp4');
+  }
   addSource(base + '.mp4', 'video/mp4').onerror = () => {
     video.classList.remove('ready');
     if (index === activeHeroSlide && !slidePaused) {
