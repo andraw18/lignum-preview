@@ -15,7 +15,7 @@
 .inner-intro .eyebrow { grid-column:1/-1; margin-bottom:30px; color:var(--quiet); }
 .inner-intro .eyebrow span { margin-inline:7px; }
 .inner-intro h1, .section h2, .case-next h2 {
-  font:400 clamp(44px,5.6vw,102px)/.98 Editorial,Georgia,serif;
+  font:400 var(--page-title-size)/.98 Editorial,Georgia,serif;
   letter-spacing:-.05em;
   text-wrap:balance;
 }
@@ -30,7 +30,7 @@
 .approach,.designer-steps { display:grid; grid-template-columns:1fr 1.65fr; gap:6vw; }
 .designer-steps { grid-template-columns:1fr 1fr; padding-top:0; }
 .designer-steps .eyebrow { margin-bottom:22px; color:var(--quiet); }
-.section h2 { font-size:clamp(39px,4.2vw,72px); }
+.section h2 { font-size:var(--section-title-size); }
 .principles { margin-top:40px; padding:0; list-style:none; counter-reset:principle; }
 .principles li {
   counter-increment:principle; border-top:1px solid var(--line); padding:22px 0;
@@ -60,5 +60,4 @@
   .inner-intro .lead { margin-top:24px; }
   .project-directory .inner-intro a { justify-self:start; }
   .contact-details { grid-template-columns:1fr; gap:24px; }
-  .inner-intro h1 { font-size:clamp(32px,9.3vw,64px); }
 }

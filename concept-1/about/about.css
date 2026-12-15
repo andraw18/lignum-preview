@@ -79,7 +79,6 @@
 }
 @media (max-width: 540px) {
   .studio-panorama img { aspect-ratio: 4 / 3; }
-  .studio-benefits h2 { font-size: min(9.8vw, 39px); }
   .studio-list details > div { margin-right: 0; }
   .studio-list summary::after { width: 13px; height: 13px; }
 }
