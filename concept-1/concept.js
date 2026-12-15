@@ -597,7 +597,13 @@ for (const step of tourSteps) {
     ];
   });
 }
-for (const frame of tourFrames) frame.addEventListener('load', requestTourRender);
+for (const frame of tourFrames) {
+  frame.addEventListener('load', requestTourRender);
+  if (!frame.srcset) continue;
+  const useDefaultPhoto = () => frame.removeAttribute('srcset');
+  if (frame.complete && !frame.naturalWidth) useDefaultPhoto();
+  else frame.addEventListener('error', useDefaultPhoto, { once: true });
+}
 tour.querySelector('.tour-navigation').hidden = false;
 if ('IntersectionObserver' in window) {
   const preloadTour = new IntersectionObserver(entries => {
