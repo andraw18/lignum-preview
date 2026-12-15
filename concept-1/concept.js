@@ -472,14 +472,16 @@ const tour = document.querySelector('.showroom-tour');
 const tourViewport = tour.querySelector('.tour-viewport');
 const tourLayers = [...tour.querySelector('.tour-frames').children];
 const tourFrames = [...tour.querySelectorAll('.tour-frame')];
-const materials = tour.querySelector('.tour-materials');
-const samples = [...materials.querySelectorAll('.tour-sample')];
+const materialSteps = tour.querySelector('.material-steps');
+const materialScenes = [...materialSteps.children].map(step => Number(step.dataset.tourStep));
 const tourSteps = [...tour.querySelectorAll('[data-tour-step]')];
 const tourTitle = tour.querySelector('#tour-title');
 const tourDescription = tour.querySelector('#tour-description');
 const tourScenes = [
   ['Экспозиция', 'Кухня с каменным островом и деревянными фасадами.'],
-  ['Материалы', 'Сравните рисунок дерева, оттенки фасадов и фактуру тканей.'],
+  ['Материалы', 'Образцы фасадов и отделки.'],
+  ['Материалы', 'Рисунок дерева и детали фурнитуры.'],
+  ['Материалы', 'Фактура и оттенки обивочных тканей.'],
   ['Общий вид', 'Кухня и зона встреч в выставочном пространстве.'],
   ['Вход', 'Шоурум LIGNUM · Офис 305']
 ];
@@ -495,7 +497,9 @@ function labelTour(index) {
   if (selectedScene === index) return;
   selectedScene = index;
   tourViewport.classList.toggle('at-entry', index === tourLayers.length - 1);
-  const caption = tourTitle.parentElement;
+  const isMaterial = materialScenes.includes(index);
+  materialSteps.hidden = !isMaterial;
+  const caption = tourTitle.textContent === tourScenes[index][0] ? tourDescription : tourTitle.closest('.tour-title');
   caption.getAnimations().forEach(animation => animation.cancel());
   tourTitle.textContent = tourScenes[index][0];
   tourDescription.textContent = tourScenes[index][1];
@@ -503,9 +507,11 @@ function labelTour(index) {
     caption.animate([{ opacity: .56, transform: 'translateY(5px)' }, { opacity: 1, transform: 'none' }],
       { duration: 260, easing: 'cubic-bezier(.22,.72,.22,1)' });
   }
-  for (const [i, step] of tourSteps.entries()) {
-    tourLayers[i].setAttribute('aria-hidden', String(i !== index));
-    if (i === index) step.setAttribute('aria-current', 'step');
+  tourLayers.forEach((layer, i) => layer.setAttribute('aria-hidden', String(i !== index)));
+  const zone = isMaterial ? materialScenes[0] : index;
+  for (const step of tourSteps) {
+    const activeStep = materialSteps.contains(step) ? index : zone;
+    if (Number(step.dataset.tourStep) === activeStep) step.setAttribute('aria-current', 'step');
     else step.removeAttribute('aria-current');
   }
 }
@@ -524,7 +530,9 @@ function updateTour() {
   const back = Math.floor(position);
   const front = Math.min(lastScene, back + 1);
   // Leave a short pause at each full photograph.
-  const t = clamp((position - back - .1) / .8);
+  const betweenMaterials = materialScenes.includes(back) && materialScenes.includes(front);
+  const hold = betweenMaterials ? .27 : .1;
+  const t = clamp((position - back - hold) / (1 - 2 * hold));
   const reveal = t * t * (3 - 2 * t);
   const current = reveal < .58 ? back : front;
   const ready = index => tourFrames[index].complete && tourFrames[index].naturalWidth > 0;
@@ -532,6 +540,7 @@ function updateTour() {
   const complete = ready(back) && ready(front);
   tourPosition = complete ? position : undefined;
   for (const [i, layer] of tourLayers.entries()) {
+    layer.style.opacity = '';
     if (!complete || reveal === 0 || reveal === 1) {
       layer.style.clipPath = i === current ? 'none' : 'inset(50%)';
       layer.style.transform = 'none';
@@ -539,7 +548,8 @@ function updateTour() {
       layer.style.clipPath = 'none';
       layer.style.transform = 'scale(' + (1 + reveal * .045) + ')';
     } else if (i === front) {
-      layer.style.clipPath = 'inset(' + ((1 - reveal) * 50) + '%)';
+      layer.style.clipPath = betweenMaterials ? 'none' : 'inset(' + ((1 - reveal) * 50) + '%)';
+      if (betweenMaterials) layer.style.opacity = reveal;
       layer.style.transform = 'scale(' + (1 + (1 - reveal) * .065) + ')';
     } else {
       layer.style.clipPath = 'inset(50%)';
@@ -558,7 +568,8 @@ function syncTourMotion() {
   requestTourRender();
 }
 
-for (const [index, step] of tourSteps.entries()) {
+for (const step of tourSteps) {
+  const index = Number(step.dataset.tourStep);
   step.addEventListener('click', () => {
     if (reducedMotion.matches) {
       staticScene = index;
@@ -575,26 +586,23 @@ for (const [index, step] of tourSteps.entries()) {
     if (tourFrame !== undefined) cancelAnimationFrame(tourFrame);
     updateTour();
     const timing = { duration: 520, easing: 'cubic-bezier(.22,.72,.22,1)' };
-    const mask = ['inset(50%)', 'inset(0)'];
-    if (previous > index) mask.reverse();
+    const fade = materialScenes.includes(previous) && materialScenes.includes(index);
+    const transition = fade
+      ? { clipPath: ['inset(0)', 'inset(0)'], opacity: [0, 1] }
+      : { clipPath: ['inset(50%)', 'inset(0)'] };
+    if (previous > index) timing.direction = 'reverse';
     tourClickAnimations = [
       tourLayers[Math.min(previous, index)].animate({ clipPath: ['inset(0)', 'inset(0)'] }, timing),
-      tourLayers[Math.max(previous, index)].animate({ clipPath: mask }, timing),
+      tourLayers[Math.max(previous, index)].animate(transition, timing),
     ];
   });
 }
 for (const frame of tourFrames) frame.addEventListener('load', requestTourRender);
-// Keep the full-size stand photo until both close-ups are ready.
-function showSamples() {
-  if (samples.every(image => image.naturalWidth > 0)) materials.classList.add('has-samples');
-}
-for (const image of samples) image.addEventListener('load', showSamples, {once: true});
-showSamples();
 tour.querySelector('.tour-navigation').hidden = false;
 if ('IntersectionObserver' in window) {
   const preloadTour = new IntersectionObserver(entries => {
     if (!entries.some(entry => entry.isIntersecting)) return;
-    for (const frame of [...tourFrames, ...samples]) frame.loading = 'eager';
+    for (const frame of tourFrames) frame.loading = 'eager';
     preloadTour.disconnect();
   }, {rootMargin: '1000px'});
   preloadTour.observe(tour);
