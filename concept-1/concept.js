@@ -214,6 +214,7 @@ const projectControls = gallery.querySelector('.project-controls');
 const projectCount = gallery.querySelector('[data-project-count]');
 const previousProject = gallery.querySelector('[data-project-step="-1"]');
 const nextProject = gallery.querySelector('[data-project-step="1"]');
+const projectEnd = gallery.querySelector('.project-end');
 const formatCount = twoDigits;
 const clamp = (value, limit = 1) => Math.max(0, Math.min(limit, value));
 
@@ -255,6 +256,8 @@ function renderProjects() {
   projectCount.textContent = formatCount(currentProject + 1);
   previousProject.setAttribute('aria-disabled', String(currentProject === 0));
   nextProject.setAttribute('aria-disabled', String(currentProject === cards.length - 1));
+  // Wait until the last photo has cleared the space for the directory link.
+  projectEnd.toggleAttribute('inert', position < lastStop - cardPositions.at(-1).width * .04);
   projectControls.style.setProperty('--project-progress', (1 + position / lastStop * (cards.length - 1)) / cards.length * 100 + '%');
 }
 
@@ -272,7 +275,7 @@ function measureGallery() {
   pinTop = header.offsetHeight;
   travel = Math.max(1, lastStop * (reducedMotion.matches ? .45 : .72));
   renderedOffset = undefined;
-  gallery.style.setProperty('--project-travel', (travel + 30) + 'px');
+  gallery.style.setProperty('--project-travel', (travel + 120) + 'px');
   requestProjectRender();
 }
 
