@@ -192,6 +192,12 @@ function setupPageMotion() {
       if (!entry.isIntersecting) continue;
       const el = entry.target;
       reveal.unobserve(el);
+      if (el.matches('.directory-image img')) {
+        const zoomIn = () => el.classList.add('is-revealed');
+        if (el.complete) zoomIn();
+        else el.addEventListener('load', zoomIn, {once:true});
+        continue;
+      }
       if (preference.matches || entry.boundingClientRect.top < 0 || !el.animate) continue;
       const image = el.matches('img');
       const frames = image
@@ -253,13 +259,22 @@ document.addEventListener('click', event => {
   projectCover.append(coverImage);
   document.body.append(projectCover);
 
+  const openingMotion = { duration: 720, easing: 'cubic-bezier(.69, .02, .22, 1)', fill: 'both' };
+  if (link.closest('.case-directory')) {
+    // Continue from the current automatic zoom and hover instead of resetting the crop.
+    const scale = image.getBoundingClientRect().width / card.width;
+    coverImage.animate([
+      {transform: `scale(${scale})`, opacity: getComputedStyle(image).opacity},
+      {transform: 'scale(1)', opacity: 1},
+    ], openingMotion);
+  }
   const zoom = projectCover.animate([
     {
       left: card.left + 'px', top: card.top + 'px', width: card.width + 'px', height: card.height + 'px',
       clipPath: `inset(${visibleTop}px ${visibleRight}px ${visibleBottom}px ${visibleLeft}px)`,
     },
     { left: '0px', top: '0px', width: innerWidth + 'px', height: innerHeight + 'px', clipPath: 'inset(0px)' },
-  ], { duration: 720, easing: 'cubic-bezier(.69, .02, .22, 1)', fill: 'both' });
+  ], openingMotion);
   if (openingCover) {
     const destination = new Image();
     destination.alt = '';

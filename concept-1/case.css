@@ -300,6 +300,16 @@
 }
 .case-directory img,
 .showroom-photo-grid img { width: 100%; height:auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: var(--case-crop, center); }
+.case-directory img { aspect-ratio: 3 / 2; }
+@media (min-width: 851px) {
+  :is(.project-directory, .collection-directory) main > .wrap { width: min(84%, 1490px); }
+  :is(.project-directory, .collection-directory) .inner-intro {
+    align-items: center;
+    padding-block: calc(var(--header-size) + clamp(64px, 7.2vw, 128px)) clamp(48px, 5.5vw, 95px);
+  }
+  :is(.project-directory, .collection-directory) .inner-intro .underlink { margin-top: 0; }
+  .case-directory { column-gap: min(4.2vw, 72px); }
+}
 .case-directory h2 { margin-top: 12px; font: 400 clamp(20px, 2.05vw, 35px) / 1 Editorial, Georgia, serif; }
 .case-directory p { margin-top: 5px; font-size: 13px; color: var(--quiet); }
 
@@ -361,9 +371,25 @@
 @media (min-width:641px) and (max-width:800px) {
   .case-directory h2 { font-size: min(2.7vw, 20px); }
 }
-.directory-image { overflow:hidden; }
-.directory-image img { transition:transform .95s var(--ease); }
-.case-directory a:is(:hover,:focus-visible) img { transform:scale(1.055); }
+.directory-image { overflow: hidden; background: var(--ink); }
+.directory-image img { opacity: .8; }
+.case-directory a:is(:active, :focus-visible) img { opacity: 1; }
+@media (hover: hover) {
+  .case-directory a:hover img { opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .directory-image img {
+    transition: opacity .45s var(--ease), scale 5s cubic-bezier(.22,.55,.3,1) var(--zoom-delay, 0s), transform 1s var(--ease);
+  }
+  .directory-image img.is-revealed { scale: 1.06; }
+  .case-directory a:focus-visible img { transform: scale(1.025); }
+}
+@media (min-width: 641px) {
+  .case-directory a:nth-child(even) { --zoom-delay: .18s; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .case-directory a:hover img { transform: scale(1.025); }
+}
 .case-detail-point { transition:background .3s,color .3s; }
 
 .case-detail-index button { transition:color .25s, padding .45s var(--ease); }
