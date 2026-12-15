@@ -181,7 +181,7 @@ main :is(h1, h2), .serif { text-align: left; text-transform: uppercase; }
 
 .hero-copy { position: relative; z-index: 4; }
 .hero-title {
-  margin-bottom: clamp(24px, 5vh, 58px);
+  margin-bottom: clamp(16px, 3.5vh, 42px);
   font-size: clamp(25px, 2.55vw, 44px);
   line-height: 1.1;
   text-shadow: 0 2px 22px #0005;
@@ -955,7 +955,7 @@ html:has(.tour-film[open]) { overflow: hidden; }
   .about-grid { row-gap:clamp(30px, 10svh, 48px); }
   .about-intro .underlink { margin-top:16px; }
   .hero { min-height: 100svh; }
-  .hero-title { margin-bottom: 18px; }
+  .hero-title { margin-bottom: 14px; }
   .design-story.is-ready { min-height: auto; }
   .design-story.is-ready .design-stage { position: relative; top: auto; min-height: 0; }
 }
