@@ -61,8 +61,6 @@
   border-right: 0;
 }
 @media (prefers-reduced-motion: reduce) { .case-film { transition: none; } }
-.case-return { display: inline-flex; gap: 9px; font-size: 13px; padding-block: 4px; }
-.case-return:hover { text-decoration: underline; text-underline-offset: 4px; }
 .case-hero h1 {
   margin: clamp(19px, 4vw, 51px) 0 16px;
   font: 400 var(--page-title-size) / 1.02 Editorial, Georgia, serif;
@@ -305,7 +303,7 @@
   :is(.project-directory, .collection-directory) main > .wrap { width: min(84%, 1490px); }
   :is(.project-directory, .collection-directory) .inner-intro {
     align-items: center;
-    padding-block: calc(var(--header-size) + clamp(64px, 7.2vw, 128px)) clamp(48px, 5.5vw, 95px);
+    padding-block: calc(var(--header-size) + clamp(48px, 5.4vw, 96px)) clamp(40px, 4vw, 72px);
   }
   :is(.project-directory, .collection-directory) .inner-intro .underlink { margin-top: 0; }
   .case-directory { column-gap: min(4.2vw, 72px); }
