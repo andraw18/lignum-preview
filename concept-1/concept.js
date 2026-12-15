@@ -469,12 +469,14 @@ const tour = document.querySelector('.showroom-tour');
 const tourViewport = tour.querySelector('.tour-viewport');
 const tourLayers = [...tour.querySelector('.tour-frames').children];
 const tourFrames = [...tour.querySelectorAll('.tour-frame')];
+const materials = tour.querySelector('.tour-materials');
+const samples = [...materials.querySelectorAll('.tour-sample')];
 const tourSteps = [...tour.querySelectorAll('[data-tour-step]')];
 const tourTitle = tour.querySelector('#tour-title');
 const tourDescription = tour.querySelector('#tour-description');
 const tourScenes = [
   ['Экспозиция', 'Кухня с каменным островом и деревянными фасадами.'],
-  ['Материалы', 'Образцы древесины, фасадов и покрытий можно сравнить вживую.'],
+  ['Материалы', 'Сравните рисунок дерева, оттенки фасадов и фактуру тканей.'],
   ['Общий вид', 'Кухня и зона встреч в выставочном пространстве.'],
   ['Вход', 'Шоурум LIGNUM · Офис 305']
 ];
@@ -579,11 +581,17 @@ for (const [index, step] of tourSteps.entries()) {
   });
 }
 for (const frame of tourFrames) frame.addEventListener('load', requestTourRender);
+// Keep the full-size stand photo until both close-ups are ready.
+function showSamples() {
+  if (samples.every(image => image.naturalWidth > 0)) materials.classList.add('has-samples');
+}
+for (const image of samples) image.addEventListener('load', showSamples, {once: true});
+showSamples();
 tour.querySelector('.tour-navigation').hidden = false;
 if ('IntersectionObserver' in window) {
   const preloadTour = new IntersectionObserver(entries => {
     if (!entries.some(entry => entry.isIntersecting)) return;
-    for (const frame of tourFrames) frame.loading = 'eager';
+    for (const frame of [...tourFrames, ...samples]) frame.loading = 'eager';
     preloadTour.disconnect();
   }, {rootMargin: '1000px'});
   preloadTour.observe(tour);
