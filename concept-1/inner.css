@@ -38,26 +38,10 @@
 .breadcrumbs li > [aria-hidden] { opacity:.65; }
 .breadcrumbs a { padding-block:4px; }
 .breadcrumbs a:is(:hover,:focus-visible) { text-decoration:underline; text-underline-offset:4px; }
-.breadcrumb-count { white-space:nowrap; font-variant-numeric:tabular-nums; }
-.case-hero-copy .breadcrumbs { color:#fff; margin-bottom:0; text-shadow:0 1px 5px #0009; }
-.case-page .breadcrumbs { padding-right:140px; }
 .case-directory a[id] { scroll-margin-top:calc(var(--header-size) + 24px); }
 @media (max-width:620px) {
   .breadcrumbs { font-size:10px; letter-spacing:.06em; }
   .breadcrumbs ol, .breadcrumbs li { gap:3px 7px; }
-  /* The full case or product name is already in the heading directly below. */
-  .case-hero-copy .breadcrumbs li:last-child {
-    position:absolute;
-    width:1px;
-    height:1px;
-    overflow:hidden;
-    clip-path:inset(50%);
-  }
-  .case-page .breadcrumbs { padding-right:125px; }
-}
-@media (max-width:369px) {
-  .case-page .breadcrumbs { padding-right:0; }
-  .case-page .case-film-toggle { top:auto; bottom:calc(100% + 6px); }
 }
 .inner-intro h1, .section h2, .case-next h2 {
   font:400 var(--page-title-size)/.98 Editorial,Georgia,serif;

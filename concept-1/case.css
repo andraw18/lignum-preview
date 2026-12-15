@@ -61,6 +61,8 @@
   border-right: 0;
 }
 @media (prefers-reduced-motion: reduce) { .case-film { transition: none; } }
+.case-return { display: inline-flex; gap: 9px; font-size: 13px; padding-block: 4px; }
+.case-return:hover { text-decoration: underline; text-underline-offset: 4px; }
 .case-hero h1 {
   margin: clamp(19px, 4vw, 51px) 0 16px;
   font: 400 var(--page-title-size) / 1.02 Editorial, Georgia, serif;
