@@ -1,7 +1,7 @@
 .collection-directory .case-directory p { text-wrap:pretty; }
 .collection-directory .inner-intro .underlink { justify-self:end; }
 .collection-hero h1 { margin-block:0 12px; }
-.collection-hero::after { background:linear-gradient(180deg,#0009,transparent 30%,transparent 44%,#000b); }
+.collection-hero::after { background-image:linear-gradient(180deg,#0009,transparent 30%,transparent 44%,#000b); }
 .collection-meta { display:flex; align-items:baseline; justify-content:space-between; gap:12px; }
 .collection-meta p { color:#ffffffdb; }
 .collection-page :is(.collection-examples,.collection-spec,.collection-contact) { padding-block:clamp(64px,9vw,155px); }

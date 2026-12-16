@@ -15,7 +15,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, #0007 0%, transparent 28%, transparent 44%, #000c);
+  background: linear-gradient(180deg, #0007 0%, transparent 28%, transparent 44%, #000c) rgb(0 0 0 / 36%);
   pointer-events: none;
 }
 .case-hero-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--case-crop, center); }
@@ -27,7 +27,7 @@
   height: 100%;
   object-fit: cover;
   pointer-events: none;
-  filter: var(--interior-photo-grade) brightness(.87);
+  filter: var(--interior-photo-grade);
   opacity: 0;
   transition: opacity .55s ease;
 }
