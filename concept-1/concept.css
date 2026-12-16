@@ -236,7 +236,7 @@ main :is(h1, h2), .serif { text-align: left; text-transform: uppercase; }
 .about.is-scrolling::after {
   content: "";
   display: block;
-  height: clamp(280px, 55svh, 640px);
+  height: clamp(420px, 95svh, 1120px);
 }
 .about.is-scrolling .about-stage { position: sticky; top: var(--pin-top); }
 .about-stage {
@@ -277,7 +277,6 @@ main :is(h1, h2), .serif { text-align: left; text-transform: uppercase; }
 }
 .benefits {
   grid-area: advantages;
-  --slide: 0;
   min-width: 0;
 }
 .advantages {
@@ -293,14 +292,22 @@ main :is(h1, h2), .serif { text-align: left; text-transform: uppercase; }
   gap: var(--about-gap);
 }
 .benefits.is-ready .benefits-window { overflow: hidden; }
-.benefits.is-ready .benefits-track {
-  grid-auto-flow: column;
-  grid-auto-columns: 100%;
-  transform: translateX(calc((100% + var(--about-gap)) * var(--slide) * -1));
+.benefits.is-ready .advantages {
+  grid-area: 1 / 1;
+}
+.benefits.is-ready .advantages[aria-hidden=true] {
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+  transform: translateX(clamp(24px, 4vw, 72px));
+}
+.benefits.is-ready .advantages:first-child[aria-hidden=true] {
+  transform: translateX(clamp(-72px, -4vw, -24px));
 }
 .benefits-nav[hidden] { display: none; }
 .benefits-nav {
   display: flex;
+  justify-content: flex-end;
   align-items: center;
   margin: clamp(18px, 3svh, 40px) -10px 0 0;
 }
@@ -313,20 +320,6 @@ main :is(h1, h2), .serif { text-align: left; text-transform: uppercase; }
   font-size: 19px;
 }
 .benefits-nav button[aria-disabled=true] { opacity: .35; cursor: default; }
-.benefits-progress {
-  flex: 1;
-  height: 1px;
-  margin-right: 22px;
-  background: var(--surface-rule);
-}
-.benefits-progress::before {
-  content: "";
-  display: block;
-  height: 100%;
-  width: 50%;
-  background: currentColor;
-  transform: translateX(calc(100% * var(--slide)));
-}
 .advantages span {
   display: flex;
   align-items: center;
@@ -459,8 +452,11 @@ main :is(h1, h2), .serif { text-align: left; text-transform: uppercase; }
     transition: opacity .55s var(--ease), transform .8s var(--ease);
   }
   [data-reveal-info].pending:not(:focus-within) { opacity: 0; transform: translateY(16px); }
-  .benefits.is-ready .benefits-track, .benefits-progress::before {
-    transition: transform .6s var(--ease);
+  .benefits.is-ready .advantages {
+    transition: opacity .65s ease .35s, transform .9s var(--ease) .3s;
+  }
+  .benefits.is-ready .advantages[aria-hidden=true] {
+    transition: opacity .4s ease, transform .6s ease;
   }
   .benefits-nav button { transition: opacity .25s ease; }
 }

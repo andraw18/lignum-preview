@@ -218,7 +218,6 @@ function setupBenefits(section) {
 
   function show(index) {
     active = index;
-    slider.style.setProperty('--slide', index);
     back.setAttribute('aria-disabled', String(index === 0));
     next.setAttribute('aria-disabled', String(index === 1));
     slides.forEach((slide, i) => slide.setAttribute('aria-hidden', String(i !== index)));
@@ -228,7 +227,8 @@ function setupBenefits(section) {
     frame = undefined;
     if (!travel) return;
     const distance = pinTop - section.getBoundingClientRect().top;
-    const index = distance >= travel / 2 ? 1 : 0;
+    // A small dead zone prevents flicker when scrolling back and forth near the midpoint.
+    const index = distance >= travel * (active ? .45 : .55) ? 1 : 0;
     if (index !== active) show(index);
   }
 
