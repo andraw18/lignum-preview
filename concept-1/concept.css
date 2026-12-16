@@ -711,8 +711,8 @@ html:has(.tour-film[open]) { overflow: hidden; }
   padding-block: 34px;
   min-height: calc(100svh - var(--header-size));
 }
-.design-copy h3 { font-size: clamp(21px, 2.1vw, 36px); text-wrap: balance; }
-.design-copy p { margin-top: 17px; max-width: 39ch; color: var(--surface-muted); }
+.design-copy h3, .step-panel h4 { font-size: clamp(21px, 2.1vw, 36px); text-wrap: balance; }
+.design-copy p, .step-panel p { margin-top: 17px; max-width: 39ch; color: var(--surface-muted); }
 .design-figure { min-width: 0; }
 .design-canvas { position: relative; aspect-ratio: 1631 / 964; overflow: hidden; background: var(--ink); }
 .design-canvas img, .design-drawing-detail { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -724,19 +724,14 @@ html:has(.tour-film[open]) { overflow: hidden; }
 .process { margin-top: clamp(42px, 5vw, 86px); scroll-margin-top: -10px; }
 .process-head {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
-  gap: 12px;
+  gap: 6px 12px;
 }
-.process-head h3 {
-  font: 500 clamp(20px, 1.8vw, 30px)/1.2 Inter, Arial, sans-serif;
-  letter-spacing: -.035em;
-}
+.process-head .section-title { margin-bottom: 0; }
 .process-count, .process-drawing, .process-rule { display: none; }
-.step-panel h4 { font-size: var(--section-title-size); text-wrap: balance; }
-.step-panel p { margin-top: 21px; max-width: 35ch; color: var(--surface-muted); font-size: clamp(15px, 1.28vw, 20px); }
 .process:not(.is-pinned) .step-panel { border-top: 1px solid var(--surface-rule); padding-block: 28px; }
-.process:not(.is-pinned) .step-panel h4 { font-size: clamp(24px, 2.8vw, 38px); }
 
 .process.is-pinned::after {
   content: "";
@@ -874,11 +869,8 @@ html:has(.tour-film[open]) { overflow: hidden; }
   }
   .is-pinned .process-drawing { grid-row: 1; max-height: 46svh; }
   .is-pinned .process-count { margin-bottom: 2svh; }
-  .step-panel h4 { font-size: clamp(24px, 6.7vw, 36px); }
-  .step-panel p { margin-top: 14px; }
 }
 @media (max-width: 560px) {
-  .process-head h3 { font-size: clamp(16px, 4.7vw, 20px); white-space: nowrap; }
   .process-head .underlink { font-size: clamp(11px, 3.4vw, 12px); gap: 9px; }
 }
 @media (prefers-reduced-motion: no-preference) {
