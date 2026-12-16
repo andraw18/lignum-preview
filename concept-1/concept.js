@@ -15,24 +15,8 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
     observer.observe(element);
   }
 
-  // Observe each item so the second row on mobile waits for the scroll.
-  const benefits = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (entry.intersectionRatio >= .6 || entry.boundingClientRect.top < 0) {
-        entry.target.classList.remove('pending');
-      } else if (!entry.isIntersecting) {
-        // Only replay after scrolling completely back above the item.
-        entry.target.classList.add('pending');
-      }
-    }
-  }, {threshold: [0, .6]});
-  for (const item of document.querySelectorAll('.advantages li')) {
-    if (item.getBoundingClientRect().top >= innerHeight) item.classList.add('pending');
-    benefits.observe(item);
-  }
   reducedMotion.addEventListener('change', () => {
     if (reducedMotion.matches) {
-      benefits.disconnect();
       for (const element of document.querySelectorAll('.pending')) element.classList.remove('pending');
     }
   });
@@ -220,6 +204,71 @@ const nextProject = gallery.querySelector('[data-project-step="1"]');
 const projectEnd = gallery.querySelector('.project-end');
 const formatCount = twoDigits;
 const clamp = (value, limit = 1) => Math.max(0, Math.min(limit, value));
+
+function setupBenefits(section) {
+  const stage = section.querySelector('.about-stage');
+  const slider = section.querySelector('.benefits');
+  const slides = [...slider.querySelectorAll('.advantages')];
+  const nav = slider.querySelector('.benefits-nav');
+  const [back, next] = nav.querySelectorAll('button');
+  let active = 0;
+  let travel = 0;
+  let pinTop = 0;
+  let frame;
+
+  function show(index) {
+    active = index;
+    slider.style.setProperty('--slide', index);
+    back.setAttribute('aria-disabled', String(index === 0));
+    next.setAttribute('aria-disabled', String(index === 1));
+    slides.forEach((slide, i) => slide.setAttribute('aria-hidden', String(i !== index)));
+  }
+
+  function paint() {
+    frame = undefined;
+    if (!travel) return;
+    const distance = pinTop - section.getBoundingClientRect().top;
+    const index = distance >= travel / 2 ? 1 : 0;
+    if (index !== active) show(index);
+  }
+
+  function schedule() {
+    if (travel && frame === undefined) frame = requestAnimationFrame(paint);
+  }
+
+  function measure() {
+    // Let the entire introduction scroll into view before pinning on short screens.
+    pinTop = Math.min(0, innerHeight - stage.offsetHeight);
+    section.style.setProperty('--pin-top', pinTop + 'px');
+    section.classList.toggle('is-scrolling', !reducedMotion.matches);
+    travel = section.offsetHeight - stage.offsetHeight;
+    paint();
+  }
+
+  function move(delta) {
+    const index = active + delta;
+    if (index < 0 || index >= slides.length) return;
+    if (travel) {
+      const start = scrollY + section.getBoundingClientRect().top - pinTop;
+      window.scrollTo({ top: start + travel * index, behavior: 'instant' });
+    }
+    show(index);
+  }
+
+  show(0);
+  slider.classList.add('is-ready');
+  nav.hidden = false;
+  back.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
+  onPhotoSwipe(slider, move);
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('pageshow', measure);
+  window.addEventListener('resize', measure);
+  reducedMotion.addEventListener('change', measure);
+  if ('ResizeObserver' in window) new ResizeObserver(measure).observe(stage);
+  measure();
+}
+setupBenefits(document.getElementById('about'));
 
 let stops = [];
 let cardPositions = [];
