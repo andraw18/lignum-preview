@@ -206,7 +206,7 @@ function setupPageMotion() {
       el.animate(frames, {duration:image ? 1150 : 780, easing:'cubic-bezier(.2,.72,.15,1)'});
     }
   }, {rootMargin:'0px 0px -3%'});
-  for (const el of document.querySelectorAll('.collection-intro > *, .collection-frame img, .collection-spec img, .collection-spec dl div, .collection-contact > *, .case-story > *, .case-section-heading, .case-photo img, .case-directory img, .showroom-photo-grid img, .case-next-copy, .principles li, .gallery-heading, .catalog .section-title, .showroom-heading, .collaboration .section-title, .footer-intro, .footer-contacts, .inner-intro > *, .product-detail h1')) {
+  for (const el of document.querySelectorAll('.collection-intro > *, .collection-spec img, .collection-spec dl div, .collection-contact > *, .case-story > *, .case-section-heading, .case-photo img, .case-directory img, .showroom-photo-grid img, .case-next-copy, .principles li, .gallery-heading, .catalog .section-title, .showroom-heading, .collaboration .section-title, .footer-intro, .footer-contacts, .inner-intro > *, .product-detail h1')) {
     reveal.observe(el);
   }
 }

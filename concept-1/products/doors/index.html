@@ -13,10 +13,11 @@
   <link rel="stylesheet" href="/lignum-preview/concept-1/menu.css?v=borderless">
   <link rel="stylesheet" href="/lignum-preview/concept-theme.css">
   <link rel="stylesheet" href="/lignum-preview/concept-1/inner.css?v=footer2">
-  <link rel="stylesheet" href="/lignum-preview/concept-1/case.css?v=photoGrid1">
+  <link rel="stylesheet" href="/lignum-preview/concept-1/case.css?v=viewer2">
   <link rel="stylesheet" href="/lignum-preview/concept-1/photo.css">
-  <script src="/lignum-preview/concept-1/menu.js?v=photoGrid1" defer></script>
-  <link rel="stylesheet" href="/lignum-preview/concept-1/products/collection.css?v=photoGrid1">
+  <script src="/lignum-preview/concept-1/menu.js?v=viewer2" defer></script>
+  <link rel="stylesheet" href="/lignum-preview/concept-1/products/collection.css?v=viewer2">
+  <script src="/lignum-preview/concept-1/products/collection.js?v=viewer2" defer></script>
 </head>
 <body class="concept-one interior-page collection-page" id="top">
   <a class="skip" href="#main">К содержанию</a>
@@ -67,34 +68,40 @@
         <h2 class="eyebrow" id="examples">Оформление проёма</h2>
         <p>Дверь можно скрыть в рисунке стены или выделить глубоким дубовым порталом. В обоих случаях раскладку панелей и положение проёма проектируем вместе.</p>
       </header>
-      <div class="collection-viewer" data-collection="doors">
+      <div class="collection-viewer">
+        <div role="tablist" aria-labelledby="examples" hidden>
+          <button role="tab" type="button" id="choice-0" aria-controls="example-0" aria-selected="true" tabindex="0"><span aria-hidden="true">01</span>Скрытая дверь</button>
+          <button role="tab" type="button" id="choice-1" aria-controls="example-1" aria-selected="false" tabindex="-1"><span aria-hidden="true">02</span>Стеновые панели</button>
+          <button role="tab" type="button" id="choice-2" aria-controls="example-2" aria-selected="false" tabindex="-1"><span aria-hidden="true">03</span>Портал</button>
+          <button role="tab" type="button" id="choice-3" aria-controls="example-3" aria-selected="false" tabindex="-1"><span aria-hidden="true">04</span>Филёнчатая дверь</button>
+        </div>
         <div class="collection-example" id="example-0">
           <figure>
             <div class="collection-frame"><img src="/lignum-preview/assets/product-door-catalog.webp" alt="Скрытая дверь в отделке шпоном дуба" decoding="async" loading="lazy"></div>
-            <figcaption><h3>Скрытая дверь</h3><span>ЖК «Река»</span></figcaption>
+            <figcaption>ЖК «Река»</figcaption>
           </figure>
-          <div class="collection-note"><p>Алюминиевый короб скрыт за отделкой. Полотно находится в одной плоскости с панелями, а его границы читаются по тонкому зазору.</p><a class="underlink" href="/lignum-preview/concept-1/projects/reka/">Смотреть проект</a></div>
+          <div class="collection-note"><h3>Скрытая дверь</h3><p>Алюминиевый короб скрыт за отделкой. Полотно находится в одной плоскости с панелями, а его границы читаются по тонкому зазору.</p><a class="underlink" href="/lignum-preview/concept-1/projects/reka/">Смотреть проект</a></div>
         </div>
         <div class="collection-example" id="example-1">
           <figure>
             <div class="collection-frame"><img src="/lignum-preview/assets/collection-reka-panels.webp" alt="Шпонированные панели на углу стены" decoding="async" loading="lazy"></div>
-            <figcaption><h3>Стеновые панели</h3><span>ЖК «Река»</span></figcaption>
+            <figcaption>ЖК «Река»</figcaption>
           </figure>
-          <div class="collection-note"><p>Дубовый шпон переходит с полотна на соседние панели. Вертикальные швы задают ритм стены и помогают вписать в него дверь.</p><a class="underlink" href="/lignum-preview/concept-1/projects/reka/">Смотреть проект</a></div>
+          <div class="collection-note"><h3>Стеновые панели</h3><p>Дубовый шпон переходит с полотна на соседние панели. Вертикальные швы задают ритм стены и помогают вписать в него дверь.</p><a class="underlink" href="/lignum-preview/concept-1/projects/reka/">Смотреть проект</a></div>
         </div>
         <div class="collection-example" id="example-2">
           <figure>
             <div class="collection-frame"><img src="/lignum-preview/assets/case-arbat-portal.webp" alt="Проём с широким обрамлением из дуба" decoding="async" loading="lazy"></div>
-            <figcaption><h3>Портал</h3><span>Новый Арбат</span></figcaption>
+            <figcaption>Новый Арбат</figcaption>
           </figure>
-          <div class="collection-note"><p>Обрамление из массива и шпона дуба подчёркивает глубину проёма и связывает две комнаты с разной отделкой.</p><a class="underlink" href="/lignum-preview/concept-1/projects/new-arbat/">Смотреть проект</a></div>
+          <div class="collection-note"><h3>Портал</h3><p>Обрамление из массива и шпона дуба подчёркивает глубину проёма и связывает две комнаты с разной отделкой.</p><a class="underlink" href="/lignum-preview/concept-1/projects/new-arbat/">Смотреть проект</a></div>
         </div>
         <div class="collection-example" id="example-3">
           <figure>
             <div class="collection-frame"><img src="/lignum-preview/assets/collection-arbat-door.webp" alt="Дубовая дверь с рельефными филёнками" decoding="async" loading="lazy"></div>
-            <figcaption><h3>Филёнчатая дверь</h3><span>Новый Арбат</span></figcaption>
+            <figcaption>Новый Арбат</figcaption>
           </figure>
-          <div class="collection-note"><p>Рисунок филёнок межкомнатных дверей повторили на декоративной накладке входной двери. Так весь коридор получил единый ритм.</p><a class="underlink" href="/lignum-preview/concept-1/projects/new-arbat/">Смотреть проект</a></div>
+          <div class="collection-note"><h3>Филёнчатая дверь</h3><p>Рисунок филёнок межкомнатных дверей повторили на декоративной накладке входной двери. Так весь коридор получил единый ритм.</p><a class="underlink" href="/lignum-preview/concept-1/projects/new-arbat/">Смотреть проект</a></div>
         </div>
       </div>
     </section>

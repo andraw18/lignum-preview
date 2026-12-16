@@ -13,10 +13,11 @@
   <link rel="stylesheet" href="/lignum-preview/concept-1/menu.css?v=borderless">
   <link rel="stylesheet" href="/lignum-preview/concept-theme.css">
   <link rel="stylesheet" href="/lignum-preview/concept-1/inner.css?v=footer2">
-  <link rel="stylesheet" href="/lignum-preview/concept-1/case.css?v=photoGrid1">
+  <link rel="stylesheet" href="/lignum-preview/concept-1/case.css?v=viewer2">
   <link rel="stylesheet" href="/lignum-preview/concept-1/photo.css">
-  <script src="/lignum-preview/concept-1/menu.js?v=photoGrid1" defer></script>
-  <link rel="stylesheet" href="/lignum-preview/concept-1/products/collection.css?v=photoGrid1">
+  <script src="/lignum-preview/concept-1/menu.js?v=viewer2" defer></script>
+  <link rel="stylesheet" href="/lignum-preview/concept-1/products/collection.css?v=viewer2">
+  <script src="/lignum-preview/concept-1/products/collection.js?v=viewer2" defer></script>
 </head>
 <body class="concept-one interior-page collection-page" id="top">
   <a class="skip" href="#main">К содержанию</a>
@@ -67,34 +68,40 @@
         <h2 class="eyebrow" id="examples">Загородный дом в Баковке</h2>
         <p>Для окон, порталов и зимних садов подбираем профиль из дерева, алюминия или их сочетания. В Баковке объединили в одном доме круглые окна и остекление от пола до кровли.</p>
       </header>
-      <div class="collection-viewer" data-collection="glazing">
+      <div class="collection-viewer">
+        <div role="tablist" aria-labelledby="examples" hidden>
+          <button role="tab" type="button" id="choice-0" aria-controls="example-0" aria-selected="true" tabindex="0"><span aria-hidden="true">01</span>Зимний сад</button>
+          <button role="tab" type="button" id="choice-1" aria-controls="example-1" aria-selected="false" tabindex="-1"><span aria-hidden="true">02</span>Портал</button>
+          <button role="tab" type="button" id="choice-2" aria-controls="example-2" aria-selected="false" tabindex="-1"><span aria-hidden="true">03</span>Круглое окно</button>
+          <button role="tab" type="button" id="choice-3" aria-controls="example-3" aria-selected="false" tabindex="-1"><span aria-hidden="true">04</span>Кровля</button>
+        </div>
         <div class="collection-example" id="example-0">
           <figure>
             <div class="collection-frame"><img src="/lignum-preview/assets/case-bakovka-interior-retouched.webp" alt="Вид из зимнего сада на участок" decoding="async" loading="lazy"></div>
-            <figcaption><h3>Зимний сад</h3><span>Баковка · Вид изнутри</span></figcaption>
+            <figcaption>Баковка · Вид изнутри</figcaption>
           </figure>
-          <div class="collection-note"><p>Изнутри видна текстура дуба. Вертикальные стойки переходят в балки прозрачной кровли, и сад просматривается на всю высоту.</p></div>
+          <div class="collection-note"><h3>Зимний сад</h3><p>Изнутри видна текстура дуба. Вертикальные стойки переходят в балки прозрачной кровли, и сад просматривается на всю высоту.</p></div>
         </div>
         <div class="collection-example" id="example-1">
           <figure>
             <div class="collection-frame"><img src="/lignum-preview/assets/case-bakovka-portal-retouched.webp" alt="Раздвижной портал со стороны участка" decoding="async" loading="lazy"></div>
-            <figcaption><h3>Портал</h3><span>Баковка · Выход в сад</span></figcaption>
+            <figcaption>Баковка · Выход в сад</figcaption>
           </figure>
-          <div class="collection-note"><p>Со стороны сада установили раздвижной портал. Створка сдвигается вдоль остекления, оставляя свободным пространство перед выходом.</p></div>
+          <div class="collection-note"><h3>Портал</h3><p>Со стороны сада установили раздвижной портал. Створка сдвигается вдоль остекления, оставляя свободным пространство перед выходом.</p></div>
         </div>
         <div class="collection-example" id="example-2">
           <figure>
             <div class="collection-frame"><img src="/lignum-preview/assets/case-bakovka-round-window-retouched.webp" alt="Круглая деревянная рама в стене дома" decoding="async" loading="lazy"></div>
-            <figcaption><h3>Круглое окно</h3><span>Баковка · Оконный проём</span></figcaption>
+            <figcaption>Баковка · Оконный проём</figcaption>
           </figure>
-          <div class="collection-note"><p>Контур рамы повторяет форму проёма. Для окон сложной геометрии в этом доме использовали лиственницу высшего сорта.</p></div>
+          <div class="collection-note"><h3>Круглое окно</h3><p>Контур рамы повторяет форму проёма. Для окон сложной геометрии в этом доме использовали лиственницу высшего сорта.</p></div>
         </div>
         <div class="collection-example" id="example-3">
           <figure>
             <div class="collection-frame"><img src="/lignum-preview/assets/case-bakovka-roof-retouched.webp" alt="Примыкание стеклянной кровли к стене" decoding="async" loading="lazy"></div>
-            <figcaption><h3>Кровля</h3><span>Баковка · Вид на кровлю</span></figcaption>
+            <figcaption>Баковка · Вид на кровлю</figcaption>
           </figure>
-          <div class="collection-note"><p>На стыке со стеной хорошо видно, как наклонная плоскость кровли связана с вертикальным остеклением и фасадом дома.</p></div>
+          <div class="collection-note"><h3>Кровля</h3><p>На стыке со стеной хорошо видно, как наклонная плоскость кровли связана с вертикальным остеклением и фасадом дома.</p></div>
         </div>
       </div>
     </section>

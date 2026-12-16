@@ -13,10 +13,11 @@
   <link rel="stylesheet" href="/lignum-preview/concept-1/menu.css?v=borderless">
   <link rel="stylesheet" href="/lignum-preview/concept-theme.css">
   <link rel="stylesheet" href="/lignum-preview/concept-1/inner.css?v=footer2">
-  <link rel="stylesheet" href="/lignum-preview/concept-1/case.css?v=photoGrid1">
+  <link rel="stylesheet" href="/lignum-preview/concept-1/case.css?v=viewer2">
   <link rel="stylesheet" href="/lignum-preview/concept-1/photo.css">
-  <script src="/lignum-preview/concept-1/menu.js?v=photoGrid1" defer></script>
-  <link rel="stylesheet" href="/lignum-preview/concept-1/products/collection.css?v=photoGrid1">
+  <script src="/lignum-preview/concept-1/menu.js?v=viewer2" defer></script>
+  <link rel="stylesheet" href="/lignum-preview/concept-1/products/collection.css?v=viewer2">
+  <script src="/lignum-preview/concept-1/products/collection.js?v=viewer2" defer></script>
 </head>
 <body class="concept-one interior-page collection-page" id="top">
   <a class="skip" href="#main">К содержанию</a>
@@ -67,34 +68,40 @@
         <h2 class="eyebrow" id="examples">Стекло в интерьере</h2>
         <p>Стекло может открыть вид в соседнюю комнату, скрыть содержимое гардеробной или мягко рассеять свет. Подбираем прозрачность заполнения и ширину профиля под каждую задачу.</p>
       </header>
-      <div class="collection-viewer" data-collection="partitions">
+      <div class="collection-viewer">
+        <div role="tablist" aria-labelledby="examples" hidden>
+          <button role="tab" type="button" id="choice-0" aria-controls="example-0" aria-selected="true" tabindex="0"><span aria-hidden="true">01</span>Зонирование</button>
+          <button role="tab" type="button" id="choice-1" aria-controls="example-1" aria-selected="false" tabindex="-1"><span aria-hidden="true">02</span>Гардеробная</button>
+          <button role="tab" type="button" id="choice-2" aria-controls="example-2" aria-selected="false" tabindex="-1"><span aria-hidden="true">03</span>Винная комната</button>
+          <button role="tab" type="button" id="choice-3" aria-controls="example-3" aria-selected="false" tabindex="-1"><span aria-hidden="true">04</span>Ограждение</button>
+        </div>
         <div class="collection-example" id="example-0">
           <figure>
             <div class="collection-frame"><img src="/lignum-preview/assets/reka.webp" alt="Зонирующая перегородка с геометрической раскладкой" decoding="async" loading="lazy"></div>
-            <figcaption><h3>Зонирование</h3><span>ЖК «Река»</span></figcaption>
+            <figcaption>ЖК «Река»</figcaption>
           </figure>
-          <div class="collection-note"><p>В алюминиевой раме собрали двойные стёкла с разной фактурой. Прозрачные участки сохраняют обзор, рифлёные размывают контуры предметов.</p><a class="underlink" href="/lignum-preview/concept-1/projects/reka/">Смотреть проект</a></div>
+          <div class="collection-note"><h3>Зонирование</h3><p>В алюминиевой раме собрали двойные стёкла с разной фактурой. Прозрачные участки сохраняют обзор, рифлёные размывают контуры предметов.</p><a class="underlink" href="/lignum-preview/concept-1/projects/reka/">Смотреть проект</a></div>
         </div>
         <div class="collection-example" id="example-1">
           <figure>
             <div class="collection-frame"><img src="/lignum-preview/assets/case-vish-wardrobe-angle.webp" alt="Раздвижная перегородка перед гардеробной" decoding="async" loading="lazy"></div>
-            <figcaption><h3>Гардеробная</h3><span>Гардеробная · Раздвижные полотна</span></figcaption>
+            <figcaption>Гардеробная · Раздвижные полотна</figcaption>
           </figure>
-          <div class="collection-note"><p>Раздвижные полотна не занимают место в проходе при открывании. Сквозь прозрачное стекло видны полки и внутренняя подсветка.</p></div>
+          <div class="collection-note"><h3>Гардеробная</h3><p>Раздвижные полотна не занимают место в проходе при открывании. Сквозь прозрачное стекло видны полки и внутренняя подсветка.</p></div>
         </div>
         <div class="collection-example" id="example-2">
           <figure>
             <div class="collection-frame"><img src="/lignum-preview/assets/case-vish-wine-closed.webp" alt="Тонированное стекло в торце кухонной линии" decoding="async" loading="lazy"></div>
-            <figcaption><h3>Винная комната</h3><span>Винная комната · Двойное стекло</span></figcaption>
+            <figcaption>Винная комната · Двойное стекло</figcaption>
           </figure>
-          <div class="collection-note"><p>Для винной комнаты выбрали двойное тонированное стекло. При выключенной подсветке тёмное полотно почти сливается с соседними фасадами.</p></div>
+          <div class="collection-note"><h3>Винная комната</h3><p>Для винной комнаты выбрали двойное тонированное стекло. При выключенной подсветке тёмное полотно почти сливается с соседними фасадами.</p></div>
         </div>
         <div class="collection-example" id="example-3">
           <figure>
             <div class="collection-frame"><img src="/lignum-preview/assets/case-glass-railing.webp" alt="Стеклянное ограждение с металлическим поручнем" decoding="async" loading="lazy"></div>
-            <figcaption><h3>Ограждение</h3><span>Лестница · Стеклянное ограждение</span></figcaption>
+            <figcaption>Лестница · Стеклянное ограждение</figcaption>
           </figure>
-          <div class="collection-note"><p>Для ограждения лестницы использовали осветлённое закалённое стекло, стойки из нержавеющей стали и алюминиевый поручень.</p></div>
+          <div class="collection-note"><h3>Ограждение</h3><p>Для ограждения лестницы использовали осветлённое закалённое стекло, стойки из нержавеющей стали и алюминиевый поручень.</p></div>
         </div>
       </div>
     </section>
