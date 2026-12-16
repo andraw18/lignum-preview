@@ -4,7 +4,6 @@
   --line:var(--surface-rule);
   --quiet:var(--surface-muted);
 }
-.interior-page .footer-intro p { font-size:var(--page-title-size); }
 @media (max-width:620px) {
   .interior-page {
     --page-title-size: clamp(24px, 6.6vw, 30px);
