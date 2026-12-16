@@ -241,7 +241,7 @@ html:has(.site-menu[open]) { overflow: hidden; }
 
 .site-menu-main-links a {
   font-family: Editorial, Georgia, serif;
-  font-size: clamp(24px, 2.2vw, 32px);
+  font-size: clamp(21px, 1.9vw, 28px);
 }
 
 .site-menu-secondary { min-width: 0; }
@@ -314,7 +314,7 @@ html:has(.site-menu[open]) { overflow: hidden; }
   .site-menu-grid { grid-template-columns: 1fr; gap: 28px; padding-block: 30px; }
   .site-menu-column h2 { margin-bottom: 9px; }
   .site-menu-main-links { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 18px; }
-  .site-menu-main-links a { font-size: clamp(19px, 5.8vw, 26px); }
+  .site-menu-main-links a { font-size: clamp(17px, 5.1vw, 23px); }
   .site-menu-detail-links a { font-size: 13px; }
   .site-menu-contact { margin-inline-start: 0; }
 }
@@ -358,7 +358,7 @@ html:has(.site-menu[open]) { overflow: hidden; }
     padding-block:clamp(33px,6svh,85px);
     align-items:center;
   }
-  .site-menu-main-links a { font-size:clamp(30px,2.7vw,46px); letter-spacing:-.03em; }
+  .site-menu-main-links a { font-size:clamp(26px,2.3vw,40px); letter-spacing:-.03em; }
   .menu-preview {
     --preview-height:min(34vw,58svh,590px);
     display:grid;
