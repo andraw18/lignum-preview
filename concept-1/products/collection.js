@@ -19,10 +19,19 @@ function show(index) {
   });
 }
 
-async function select(index) {
+// Scroll only the list when a swipe or keyboard selection moves past its edge.
+function revealTab(tab) {
+  const box = choices.getBoundingClientRect();
+  const item = tab.getBoundingClientRect();
+  const offset = Math.min(0, item.top - box.top) || Math.max(0, item.bottom - box.bottom);
+  if (offset) choices.scrollTop += offset;
+}
+
+async function select(index, reveal = true) {
   clearTimeout(hoverTimer);
   const request = ++sequence;
   intended = index;
+  if (reveal) revealTab(tabs[index]);
   if (index === active) return;
   const image = panels[index].querySelector('img');
   image.loading = 'eager';
@@ -43,7 +52,7 @@ tabs.forEach((tab, i) => {
   panel.setAttribute('aria-labelledby',tab.id);
   panel.querySelector('.collection-note').tabIndex = 0;
   tab.addEventListener('pointerenter', event => {
-    if (event.pointerType === 'mouse') hoverTimer = setTimeout(() => select(i), 120);
+    if (event.pointerType === 'mouse') hoverTimer = setTimeout(() => select(i, false), 120);
   });
   tab.addEventListener('pointerleave', () => clearTimeout(hoverTimer));
   tab.addEventListener('click', () => select(i));
@@ -52,7 +61,7 @@ tabs.forEach((tab, i) => {
     if (target === undefined) return;
     event.preventDefault();
     const next = (target+tabs.length) % tabs.length;
-    tabs[next].focus();
+    tabs[next].focus({preventScroll:true});
     select(next);
   });
   onPhotoSwipe(panel.querySelector('figure'), direction => select((intended+direction+tabs.length) % tabs.length));
