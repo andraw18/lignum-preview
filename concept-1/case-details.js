@@ -1,5 +1,7 @@
 for (const section of document.querySelectorAll('.case-details')) {
   const frame = section.querySelector('.case-detail-frame');
+  const layered = section.closest('[data-layered-details]');
+  const panel = section.querySelector('.case-detail-panel');
   const photo = frame.querySelector('.case-detail-overview');
   const sourceWidth = Number(photo.getAttribute('width'));
   const sourceHeight = Number(photo.getAttribute('height'));
@@ -50,6 +52,14 @@ for (const section of document.querySelectorAll('.case-details')) {
   function displayPhoto(insert) {
     const previous = displayedInsert;
     displayedInsert = insert;
+    if (layered) {
+      for (const candidate of inserts) {
+        candidate.classList.toggle('is-current', candidate === insert);
+        candidate.classList.toggle('is-outgoing', !!insert && candidate === previous && candidate !== insert);
+        candidate.setAttribute('aria-hidden', String(candidate !== insert));
+      }
+      return;
+    }
     photoTransition?.cancel();
     const fade = insert && insert !== previous && !reducedMotion.matches;
     for (const candidate of inserts) {
@@ -84,16 +94,32 @@ for (const section of document.querySelectorAll('.case-details')) {
     displayPhoto(insert);
   }
 
-  function show(marker) {
+  // Keep the last complete view in place until the selected detail is ready.
+  let pending;
+  async function show(marker, focusChoice = false) {
+    const requested = inserts[markers.indexOf(marker)];
+    pending = marker;
+    let ready = requested;
+    if (layered && requested) {
+      const image = requested.querySelector('img');
+      image.loading = 'eager';
+      try { await image.decode(); } catch { ready = null; }
+      if (pending !== marker) return;
+    }
+    pending = null;
     active = marker;
-    activeInsert = inserts.find(insert => insert.dataset.detailInsert === marker?.dataset.point) ?? null;
-    if (!activeInsert) displayPhoto(null);
+    activeInsert = ready;
+    if (layered) {
+      section.classList.toggle('is-open', Boolean(marker));
+      panel.inert = !marker;
+      displayPhoto(ready);
+    } else if (activeInsert) revealInsert(activeInsert);
+    else displayPhoto(null);
     updateCamera();
-    if (activeInsert) revealInsert(activeInsert);
     hint.hidden = Boolean(marker);
     reset.disabled = !marker;
     close.hidden = !marker;
-    if (marker) {
+    if (marker && !layered) {
       const bounds = frame.getBoundingClientRect();
       const top = document.querySelector('.header').offsetHeight;
       if (bounds.top < top || (bounds.bottom > innerHeight && bounds.top > top + 12)) {
@@ -105,9 +131,14 @@ for (const section of document.querySelectorAll('.case-details')) {
       point.setAttribute('aria-pressed', String(point === marker));
     }
     for (const choice of choices) choice.setAttribute('aria-pressed', String(choice.dataset.point === marker?.dataset.point));
-    for (const note of notes) note.hidden = note.dataset.detailNote !== marker?.dataset.point;
+    for (const note of notes) {
+      const selected = note.dataset.detailNote === marker?.dataset.point;
+      if (layered) note.setAttribute('aria-hidden', String(!selected));
+      else note.hidden = !selected;
+    }
+    if (focusChoice && marker) choices[markers.indexOf(marker)].focus({preventScroll: true});
     announcement.textContent = marker
-      ? 'Крупный план. ' + notes.find(note => !note.hidden).querySelector('h3').textContent
+      ? 'Крупный план. ' + notes[markers.indexOf(marker)].querySelector('h3').textContent
       : 'Общий вид';
   }
 
@@ -128,24 +159,22 @@ for (const section of document.querySelectorAll('.case-details')) {
     }
     marker.addEventListener('click', () => {
       opener = marker;
-      show(marker);
-      choices[index].focus({ preventScroll: true });
+      show(marker, true);
     });
   }
   for (const [index, choice] of choices.entries()) {
     choice.addEventListener('click', () => {
       opener = choice;
-      if (active !== markers[index]) show(markers[index]);
+      if (pending || active !== markers[index]) show(markers[index]);
     });
   }
-  function step(direction) {
+  function step(direction, focusChoice = false) {
     const count = markers.length;
-    const current = markers.indexOf(active);
+    const current = markers.indexOf(pending || active);
     const index = current === -1
       ? (direction > 0 ? 0 : count - 1)
       : (current + direction + count) % count;
-    show(markers[index]);
-    return index;
+    show(markers[index], focusChoice);
   }
   for (const button of nav.querySelectorAll('[data-detail-step]')) {
     button.addEventListener('click', () => {
@@ -157,11 +186,10 @@ for (const section of document.querySelectorAll('.case-details')) {
   section.addEventListener('keydown', event => {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     event.preventDefault();
-    const index = step(event.key === 'ArrowRight' ? 1 : -1);
-    choices[index].focus({ preventScroll: true });
+    step(event.key === 'ArrowRight' ? 1 : -1, true);
   });
   function resetView() {
-    const focusTarget = opener ?? choices[markers.indexOf(active)];
+    const focusTarget = layered ? active || pending : opener ?? choices[markers.indexOf(active)];
     show(null);
     opener = null;
     focusTarget?.focus({ preventScroll: true });
@@ -172,8 +200,19 @@ for (const section of document.querySelectorAll('.case-details')) {
     resetView();
   });
   section.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && active) resetView();
+    if (event.key === 'Escape' && (active || pending)) resetView();
   });
+  if (layered) {
+    inserts.forEach(insert => { insert.hidden = false; });
+    markers.forEach((marker, index) => marker.style.setProperty('--order', index));
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      photo.decode().catch(() => {}).then(() => section.classList.add('is-ready'));
+      for (const insert of inserts) insert.querySelector('img').loading = 'eager';
+    }, {threshold: .15});
+    observer.observe(frame);
+  }
   show(null);
   new ResizeObserver(updateCamera).observe(frame);
   announcement.textContent = '';

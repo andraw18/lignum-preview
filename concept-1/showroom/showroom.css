@@ -1,52 +1,64 @@
 .showroom-exhibit {
   --case-gap: clamp(16px, 2vw, 32px);
+  --panel: clamp(315px, 30vw, 478px);
+  --inset: clamp(18px, 2.65vw, 42px);
+  --reveal: cubic-bezier(.22, .65, .25, 1);
   margin-bottom: var(--section-space);
+  overflow-anchor: none;
 }
+
+/* Both views use the same canvas. Only the photographic layers and copy change. */
 .showroom-exhibit .case-detail-grid {
-  grid-template-columns: minmax(0, 1fr) clamp(315px, 30vw, 478px);
   position: relative;
-  container-type: inline-size;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: clip;
 }
-.showroom-exhibit .case-detail-overview { transition: none; }
 .showroom-exhibit .case-detail-frame {
   position: relative;
   top: auto;
-  height: clamp(400px, 51.28cqw, 850px);
   max-height: none;
-  aspect-ratio: auto;
-  scroll-margin-top: 4px;
-}
-.showroom-exhibit .case-detail-grid:has([data-detail-close][hidden]) {
-  grid-template-columns: 1fr;
-}
-.showroom-exhibit .case-detail-grid:has([data-detail-close][hidden]) .case-detail-panel:has([data-detail-controls]:not([hidden])) {
-  display: none;
-}
-.showroom-exhibit .case-detail-grid:has([data-detail-close][hidden]) .case-detail-frame {
-  height: auto;
   aspect-ratio: 1.95;
 }
+.showroom-exhibit .case-detail-overview { transition: none; }
+.showroom-exhibit .case-detail-insert {
+  right: var(--panel);
+  overflow: hidden;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+}
+.showroom-exhibit .case-detail-insert.is-current { visibility: visible; opacity: 1; }
+.showroom-exhibit .case-detail-close { right: calc(var(--panel) + clamp(12px, 2vw, 28px)); }
 .showroom-exhibit .case-detail-panel {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: var(--panel);
+  background: var(--surface);
   display: flex;
-  align-items: stretch;
   flex-direction: column;
   justify-content: center;
-  padding: clamp(18px, 2.65vw, 42px);
+  align-items: stretch;
+  padding: 0 var(--inset);
   gap: var(--case-gap);
+  opacity: 0;
+  visibility: hidden;
+  min-height: 0;
+  overflow: hidden;
 }
+.showroom-exhibit .case-detail-panel > * { flex-shrink: 0; }
+.showroom-exhibit .is-open .case-detail-panel { visibility: visible; opacity: 1; }
 .showroom-exhibit .case-detail-nav { display: contents; }
 .showroom-exhibit .case-detail-bar { margin: 0; }
-.showroom-exhibit .case-detail-content { order: 2; min-height: 10em; }
+.showroom-exhibit .case-detail-content { display: grid; order: 2; }
+.showroom-exhibit .case-detail-hint { display: none; }
+.showroom-exhibit .case-detail-note { grid-area: 1 / 1; }
+.showroom-exhibit .case-detail-note[aria-hidden=true] { visibility: hidden; opacity: 0; }
 .showroom-exhibit .case-detail-index {
   order: 3;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0 12px;
 }
-.showroom-exhibit .case-detail-index button {
-  padding-inline: 0;
-  gap: 7px;
-  font-size: 12px;
-}
+.showroom-exhibit .case-detail-index button { padding-inline: 0; gap: 7px; font-size: 12px; }
 .showroom-exhibit .case-detail-index [aria-pressed=true]::after { content: none; }
 .showroom-exhibit .case-detail-note h3 { line-height: 1.12; }
 .showroom-exhibit .case-detail-frame .case-detail-point {
@@ -55,50 +67,68 @@
   background: transparent;
   border: none;
   color: white;
-  text-shadow: 0 1px 3px #000;
-  font-size: 12px;
+  font: 400 12px/1 Inter, sans-serif;
   font-variant-numeric: tabular-nums;
 }
 .showroom-exhibit .case-detail-point::before {
   content: "";
   position: absolute;
-  inset: 6px;
-  border: 1px solid currentColor;
-  box-shadow: 0 1px 4px #0004, inset 0 1px 4px #0003;
+  width: 62px;
+  height: 62px;
+  transform: scale(.5);
+  border: 1px solid rgb(255 255 255 / 92%);
+  background: rgb(0 0 0 / 15%);
+  z-index: -1;
 }
 .showroom-exhibit .case-detail-point::after { height: 32px; left: calc(100% - 2px); }
 .showroom-exhibit .case-detail-point.align-left::after { left: auto; right: calc(100% - 2px); }
-.showroom-exhibit .case-detail-point.is-linked::before { transform: scale(1.14); }
-.showroom-slider { margin-top: var(--section-space); }
-.showroom-track {
+.showroom-exhibit .case-detail-point.is-linked::before { transform: scale(.56); background: rgb(0 0 0 / 36%); }
+
+/* One vertical scroll range, with the first and last frames centred as well. */
+.showroom-slider {
+  --slide-width: min(63vw, 112svh, 1260px);
+  --gap: clamp(24px, 5.5vw, 112px);
+  margin-top: clamp(32px, 6vw, 100px);
+}
+.showroom-slider.is-ready { height: calc(100svh + (var(--total) - 1) * 78svh); }
+.showroom-stage { overflow: clip; }
+.is-ready > .showroom-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  padding-top: var(--header-size);
   display: flex;
-  gap: clamp(12px, 1.6vw, 28px);
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  overscroll-behavior-x: contain;
-  scrollbar-width: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
 }
-.showroom-track::-webkit-scrollbar { display: none; }
-.showroom-track figure {
-  flex: 0 0 73%;
-  min-width: 0;
-  scroll-snap-align: center;
-  scroll-snap-stop: always;
+.showroom-track, .showroom-controls { width: var(--slide-width); margin-inline: auto; }
+.is-ready .showroom-track {
+  display: flex;
+  position: relative;
+  gap: var(--gap);
+  touch-action: pan-y pinch-zoom;
+  transform: translate3d(calc(-1 * var(--position, 0) * (100% + var(--gap))), 0, 0);
 }
+.showroom-track figure { flex: 0 0 100%; min-width: 0; }
 .showroom-track img {
+  display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 1.68;
-  max-height: 69svh;
+  aspect-ratio: 1.64;
+  max-height: calc(100svh - var(--header-size) - 140px);
   object-fit: cover;
   object-position: var(--crop, center);
   filter: var(--interior-photo-grade);
 }
-.showroom-track figcaption { color: var(--quiet); font-size: 13px; margin-top: 12px; }
-.showroom-track figure[aria-current="false"] { opacity: .44; cursor: pointer; }
-.showroom-track figure[aria-current="false"] figcaption { visibility: hidden; }
+.showroom-track figcaption { color: var(--quiet); font-size: 13px; margin-top: 16px; }
+.showroom-track figure[aria-current=false] { opacity: .35; cursor: pointer; }
+.showroom-track figure[aria-current=false] figcaption { opacity: 0; }
+.showroom-track .edge-preview { position: absolute; top: 0; width: 100%; pointer-events: none; }
+.showroom-track .edge-preview:first-child { right: calc(100% + var(--gap)); }
+.showroom-track .edge-preview:last-child { left: calc(var(--total) * (100% + var(--gap))); }
 .showroom-controls {
-  margin-top: 16px;
+  margin-top: 14px;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -121,34 +151,56 @@
   height: 1px;
   background: currentColor;
   width: calc(100% / var(--total));
-  transform: translateX(calc(var(--slide) * 100%));
+  transform: translateX(calc(var(--position, 0) * 100%));
 }
+
 @media (prefers-reduced-motion: no-preference) {
-  .showroom-exhibit .case-detail-point::before, .showroom-progress::before { transition: transform .45s var(--ease); }
-  .showroom-exhibit .case-detail-panel { animation: case-caption-in .5s var(--ease); }
-  .showroom-track figure { transition: opacity .5s; }
-  .showroom-track { scroll-behavior: smooth; }
+  .showroom-exhibit .case-detail-insert {
+    transition: opacity .58s ease, visibility 0s .6s;
+  }
+  .showroom-exhibit .case-detail-insert.is-current { transition-delay: 0s; }
+  .showroom-exhibit .case-detail-insert.is-outgoing { opacity: 1; }
+  .showroom-exhibit .case-detail-insert.is-current img { animation: settle-detail 1.15s var(--reveal); }
+  .showroom-exhibit .case-detail-grid { transition: grid-template-rows .6s var(--reveal); }
+  .showroom-exhibit .case-detail-panel { transition: opacity .52s ease, visibility 0s .55s; }
+  .showroom-exhibit .is-open .case-detail-panel { transition-delay: 0s; }
+  .showroom-exhibit .case-detail-note:not([hidden]) { animation: none; }
+  .showroom-exhibit .case-detail-note[aria-hidden=false],
+  .showroom-exhibit .case-detail-close { animation: case-caption-in .52s .12s var(--reveal) both; }
+  .showroom-exhibit .case-details:not(.is-ready) .case-detail-point { opacity: 0; }
+  .showroom-exhibit .is-ready .case-detail-point {
+    animation: reveal-marker .65s calc(.17s + var(--order) * .085s) var(--reveal) backwards;
+  }
+  .showroom-exhibit .case-detail-point::before { transition: transform .4s var(--ease), background .4s; }
+  .showroom-track figure, .showroom-track figcaption { transition: opacity .5s ease; }
+}
+@keyframes settle-detail { from { transform: scale(1.035); } }
+@keyframes reveal-marker {
+  from { opacity: 0; transform: translate(-50%, -36%) scale(.8); }
+  to { opacity: 1; transform: translate(-50%, -50%); }
 }
 @media (max-width: 1000px) {
-  .showroom-exhibit .case-detail-grid { grid-template-columns: minmax(0, 1fr); }
-  .showroom-exhibit .case-detail-frame { height: auto; aspect-ratio: 1.65; }
-  .showroom-exhibit .case-detail-content { min-height: auto; }
-  .showroom-exhibit .case-detail-index { max-width: none; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .showroom-exhibit { --panel: 0px; }
+  .showroom-exhibit .case-detail-grid { grid-template-rows: auto 0fr; }
+  .showroom-exhibit .is-open .case-detail-grid { grid-template-rows: auto 1fr; }
+  .showroom-exhibit .case-detail-panel { position: static; width: auto; justify-content: flex-start; }
+  .showroom-exhibit .case-detail-bar { margin-top: var(--inset); }
+  .showroom-exhibit .case-detail-index { margin-bottom: var(--inset); max-width: none; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .showroom-slider { --slide-width: min(72vw, 112svh); }
 }
 @media (max-width: 760px) {
-  .showroom-exhibit .case-detail-grid:has([data-detail-close][hidden]) .case-detail-frame { aspect-ratio: 4/3; }
-  .showroom-exhibit .case-detail-frame { aspect-ratio: 1.35; }
+  .showroom-exhibit .case-detail-frame { aspect-ratio: 4/3; }
   .showroom-exhibit .case-detail-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .showroom-exhibit .case-detail-point::before { inset: 9px; }
+  .showroom-exhibit .case-detail-point::before { width: 52px; height: 52px; }
   .showroom-exhibit .case-detail-frame .case-detail-point { font-size: 11px; }
   .showroom-exhibit .case-detail-point[data-point="06"] { left: max(22px, var(--point-x)); }
-  .showroom-track figure { flex-basis: 88%; }
-  .showroom-track img { aspect-ratio: 1.1; }
-  .showroom-track figcaption { font-size: 12px; }
+  .showroom-slider { --slide-width: min(78vw, 112svh); --gap: 5vw; }
+  .showroom-track img { aspect-ratio: 1.08; }
+  .showroom-track figcaption { font-size: 12px; min-height: 3.4em; }
   .showroom-controls { margin-top: 6px; }
 }
 @media (max-width: 370px) {
-  .showroom-exhibit .case-detail-panel { padding: 12px; }
+  .showroom-exhibit { --inset: 12px; }
   .showroom-exhibit .case-detail-bar .eyebrow { display: none; }
   .showroom-exhibit .case-detail-actions { width: 100%; }
   .showroom-exhibit .case-detail-reset { margin-right: auto; }
