@@ -65,7 +65,7 @@
 .case-return:hover { text-decoration: underline; text-underline-offset: 4px; }
 .case-hero h1 {
   margin: clamp(19px, 4vw, 51px) 0 16px;
-  font: 400 var(--page-title-size) / 1.02 Editorial, Georgia, serif;
+  font: var(--heading-weight) var(--page-title-size) / 1.02 var(--heading-family);
   letter-spacing: -.04em;
   text-wrap: balance;
 }
@@ -108,7 +108,7 @@
 .case-page .case-story h2,
 .case-section-heading h2 {
   max-width: 13em;
-  font: 400 clamp(19px, 1.8vw, 30px) / 1.06 Editorial, Georgia, serif;
+  font: var(--heading-weight) clamp(19px, 1.8vw, 30px) / 1.06 var(--heading-family);
   letter-spacing: -.038em;
   text-wrap: balance;
 }
@@ -215,7 +215,7 @@
 .case-detail-note { color: var(--quiet); font-size: 14px; line-height: 1.6; }
 .case-detail-note h3 {
   margin-bottom: 12px;
-  font: 400 26px / 1.08 Editorial, Georgia, serif;
+  font: var(--heading-weight) 26px / 1.08 var(--heading-family);
   font-size: clamp(18px, 6.6cqi, 28px);
   letter-spacing: -.035em;
   text-transform: uppercase;
@@ -327,7 +327,7 @@
   :is(.project-directory, .collection-directory) .inner-intro .underlink { margin-top: 0; }
   .case-directory { column-gap: min(4.2vw, 72px); }
 }
-.case-directory h2 { margin-top: 12px; font: 400 clamp(18px, 1.75vw, 30px) / 1 Editorial, Georgia, serif; }
+.case-directory h2 { margin-top: 12px; font: var(--heading-weight) clamp(18px, 1.75vw, 30px) / 1 var(--heading-family); }
 .case-directory p { margin-top: 5px; font-size: 13px; color: var(--quiet); }
 
 @media (prefers-reduced-motion: no-preference) {

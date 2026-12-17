@@ -8,12 +8,13 @@
   <title>Шоурум — ЛИГНУМ ДИЗАЙН</title>
   <link rel="icon" type="image/svg+xml" href="/lignum-preview/assets/lignum-icon.svg">
   <link rel="preload" href="/lignum-preview/assets/cormorant-garamond-regular.ttf" as="font" type="font/ttf" crossorigin>
+  <script src="/lignum-preview/concept-1/headings.js"></script>
   <script src="/lignum-preview/concept-theme.js?v=default2" data-default-theme="dark"></script>
-  <link rel="stylesheet" href="/lignum-preview/concept-1/concept.css?v=typeSmall">
-  <link rel="stylesheet" href="/lignum-preview/concept-1/menu.css?v=typeSmall">
+  <link rel="stylesheet" href="/lignum-preview/concept-1/concept.css?v=headings1">
+  <link rel="stylesheet" href="/lignum-preview/concept-1/menu.css?v=headings1">
   <link rel="stylesheet" href="/lignum-preview/concept-theme.css">
-  <link rel="stylesheet" href="/lignum-preview/concept-1/inner.css?v=typeSmall">
-  <link rel="stylesheet" href="/lignum-preview/concept-1/case.css?v=typeSmall">
+  <link rel="stylesheet" href="/lignum-preview/concept-1/inner.css?v=headings1">
+  <link rel="stylesheet" href="/lignum-preview/concept-1/case.css?v=headings1">
   <link rel="stylesheet" href="/lignum-preview/concept-1/photo.css">
   <script src="/lignum-preview/concept-1/menu.js?v=responsive6" defer></script>
 </head>
@@ -49,8 +50,13 @@
       <a href="/lignum-preview/concept-1/showroom/" aria-current="page">Шоурум</a><a href="/lignum-preview/concept-1/designers/">Сотрудничество</a><a href="/lignum-preview/concept-1/contacts/">Контакты</a>
     </nav>
     <div class="header-actions">
+      <div class="heading-switch" role="group" aria-label="Шрифт заголовков" hidden>
+        <button type="button" value="serif" aria-label="Заголовки Cormorant Garamond" title="Cormorant Garamond">Aa</button>
+        <button type="button" value="sans" aria-label="Заголовки Montserrat Light" title="Montserrat Light">Aa</button>
+        <button type="button" value="lora" aria-label="Заголовки Lora" title="Lora">Aa</button>
+      </div>
       <button class="concept-theme-toggle" type="button" aria-label="Тёмная тема" aria-pressed="false" hidden><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.6 14.6A9 9 0 0 1 9.4 3.4a9 9 0 1 0 11.2 11.2Z"/></svg></span><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="4.3"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.4 2.4m11.2 11.2L20 20M4 20l2.4-2.4M17.6 6.4 20 4"/></svg></span></button>
-      <button class="site-menu-trigger" type="button" aria-controls="site-menu" aria-expanded="false" aria-haspopup="dialog" hidden>Меню <span class="site-menu-icon" aria-hidden="true"></span></button>
+      <button class="site-menu-trigger" aria-label="Меню" type="button" aria-controls="site-menu" aria-expanded="false" aria-haspopup="dialog" hidden>Меню <span class="site-menu-icon" aria-hidden="true"></span></button>
     </div>
   </header>
   <main id="main">

@@ -88,7 +88,7 @@
 .annotation-close:is(:hover, :focus-visible) { border-color: currentColor; }
 
 .annotation-notes h2 {
-  font: 400 clamp(29px, 3.3vw, 48px)/.98 Editorial, Georgia, serif;
+  font: var(--heading-weight) clamp(29px, 3.3vw, 48px)/.98 var(--heading-family);
   letter-spacing: -.045em;
 }
 

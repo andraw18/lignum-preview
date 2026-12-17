@@ -43,7 +43,7 @@
   .breadcrumbs ol, .breadcrumbs li { gap:3px 7px; }
 }
 .inner-intro h1, .section h2, .case-next h2 {
-  font:400 var(--page-title-size)/.98 Editorial,Georgia,serif;
+  font: var(--heading-weight) var(--page-title-size)/.98 var(--heading-family);
   letter-spacing:-.05em;
   text-wrap:balance;
 }
